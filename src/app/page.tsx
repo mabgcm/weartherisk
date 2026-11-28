@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { PrintifyProduct } from "@/lib/printify/client";
+import { STUDIO_SET_VARIANTS } from "@/lib/printify/studio-sets";
 import { productsForStoreCategory } from "@/lib/catalog/categories";
 import { GIFT_COLLECTION_SLUGS, HOMEPAGE_COLLECTION_SLUGS, activeCollections, collectionBySlug, newArrivals, productsForCollection } from "@/lib/catalog/collections";
 import { getStorefrontCatalog } from "@/lib/catalog/storefront";
@@ -62,9 +63,19 @@ function christmasHeroSlides(products: PrintifyProduct[]) {
 }
 
 /**
- * Gaming hero picks: the flagship rank truckers (WoW Rank 14, LoL Challenger).
- * Their studio sets depict the black colourway — hero hats are never the white
- * colourway (owner rule, 2026-11-28), so check a set's colour before adding a pick.
+ * The product's own Printify mockup — background intact, front shot first.
+ * Hero slides always use these original mockups, never the AI studio shots or
+ * background-cut model composites (owner rule, 2026-11-28).
+ */
+function mockupImageFor(product: PrintifyProduct, variantIds?: ReadonlySet<number>) {
+  const mockups = product.images.filter((image) => image.src.includes("images-api.printify.com") && (!variantIds || image.variant_ids.some((id) => variantIds.has(id))));
+  return mockups.find((image) => /camera_label=front$/.test(image.src)) ?? mockups[0];
+}
+
+/**
+ * Gaming hero picks: the flagship rank truckers (WoW Rank 14, LoL Challenger),
+ * shown in the black colourway — hero hats are never the white colourway
+ * (owner rule, 2026-11-28), so check a pick's colourway before adding it.
  */
 const HERO_HAT_PICKS = ["Rank 14 Embroidered Trucker Hat", "Challenger Rank Embroidered Trucker Hat"];
 
@@ -73,19 +84,22 @@ function hatHeroSlides(products: PrintifyProduct[]) {
   for (const pick of HERO_HAT_PICKS) {
     const product = products.find((item) => item.title.includes(pick));
     if (!product) continue;
-    const image = productImage(product);
+    const depicted = STUDIO_SET_VARIANTS[product.id];
+    const image = mockupImageFor(product, depicted ? new Set([depicted]) : undefined) ?? productImage(product);
     if (image) slides.push({ id: product.id, title: product.title, image: image.src });
   }
   return slides;
 }
 
-/** Dad Stuff hero pick: the "10 Rules" tee with its approved model shot. */
+/** Dad Stuff hero pick: the "10 Rules" tee, black colourway, its own front mockup. */
 function dadStuffHeroSlides(products: PrintifyProduct[]) {
   const dadStuff = collectionBySlug("dad-stuff");
   if (!dadStuff) return [];
   const items = productsForCollection(products, dadStuff);
   const tee = items.find((item) => item.title.includes("10 Rules") && !/long sleeve|sweatshirt/i.test(item.title)) ?? items[0];
-  const image = tee && productImage(tee);
+  if (!tee) return [];
+  const blackIds = new Set(tee.variants.filter((variant) => /^black\b/i.test(variant.title)).map((variant) => variant.id));
+  const image = mockupImageFor(tee, blackIds.size ? blackIds : undefined) ?? productImage(tee);
   return image ? [{ id: tee.id, title: tee.title, image: image.src }] : [];
 }
 
