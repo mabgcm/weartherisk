@@ -224,8 +224,12 @@ export const PRODUCT_THEME_SLUGS = ["halloween", "christmas", "entrepreneur", "d
 /** Gift collections shown under the Gifts menu and the homepage gifts section. */
 export const GIFT_COLLECTION_SLUGS = ["christmas-gifts", "gifts-for-wow-gamers", "gifts-for-lol-gamers"] as const;
 
-/** Collections listed on the homepage collections section: display themes first, then product types. */
-export const HOMEPAGE_COLLECTION_SLUGS = [...PRODUCT_THEME_SLUGS, ...PRODUCT_COLLECTION_SLUGS] as const;
+/**
+ * Collections listed on the homepage collections section, in rail order
+ * (owner, 2026-11-28): Christmas, WoW, LoL, Dad Stuff, Entrepreneur — Halloween
+ * stays a live collection but is off the homepage. Product-type rails follow.
+ */
+export const HOMEPAGE_COLLECTION_SLUGS = ["christmas", "wow", "league-of-legends", "dad-stuff", "entrepreneur", ...PRODUCT_COLLECTION_SLUGS] as const;
 
 const HALLOWEEN_GROUP_KEYWORDS = [
   "halloween", "spooky", "witch", "vampire", "candy", "costume", "horror", "october", "trick", "boo", "creepy", "scary", "terror", "monster", "eerie",

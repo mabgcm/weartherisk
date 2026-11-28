@@ -61,19 +61,32 @@ function christmasHeroSlides(products: PrintifyProduct[]) {
     .slice(0, 3);
 }
 
-/** WoW hero picks: one face from each gaming drop, in display order. */
-const WOW_HERO_PICKS = ["Helm of Domination", "Grand Marshal", "For the Horde Trucker", "Druid Class"];
+/**
+ * Gaming hero picks: the flagship rank truckers (WoW Rank 14, LoL Challenger).
+ * Their studio sets depict the black colourway — hero hats are never the white
+ * colourway (owner rule, 2026-11-28), so check a set's colour before adding a pick.
+ */
+const HERO_HAT_PICKS = ["Rank 14 Embroidered Trucker Hat", "Challenger Rank Embroidered Trucker Hat"];
 
-function wowHeroSlides(products: PrintifyProduct[]) {
+function hatHeroSlides(products: PrintifyProduct[]) {
   const slides: { id: string; title: string; image: string }[] = [];
-  for (const pick of WOW_HERO_PICKS) {
+  for (const pick of HERO_HAT_PICKS) {
     const product = products.find((item) => item.title.includes(pick));
     if (!product) continue;
-    const image = heroImageFor(product) ?? productImage(product);
+    const image = productImage(product);
     if (image) slides.push({ id: product.id, title: product.title, image: image.src });
-    if (slides.length >= 3) break;
   }
   return slides;
+}
+
+/** Dad Stuff hero pick: the "10 Rules" tee with its approved model shot. */
+function dadStuffHeroSlides(products: PrintifyProduct[]) {
+  const dadStuff = collectionBySlug("dad-stuff");
+  if (!dadStuff) return [];
+  const items = productsForCollection(products, dadStuff);
+  const tee = items.find((item) => item.title.includes("10 Rules") && !/long sleeve|sweatshirt/i.test(item.title)) ?? items[0];
+  const image = tee && productImage(tee);
+  return image ? [{ id: tee.id, title: tee.title, image: image.src }] : [];
 }
 
 export default async function Home() {
@@ -86,7 +99,7 @@ export default async function Home() {
   });
   const collections = inOrder(HOMEPAGE_COLLECTION_SLUGS);
   const giftCollections = inOrder(GIFT_COLLECTION_SLUGS);
-  const heroSlides = [...christmasHeroSlides(products).slice(0, 1), ...wowHeroSlides(products)];
+  const heroSlides = [...christmasHeroSlides(products).slice(0, 1), ...hatHeroSlides(products), ...dadStuffHeroSlides(products)];
   const fresh = newArrivals(products, 8);
   const phrase = phraseOfTheWeek(products);
   const phraseImage = phrase && productImage(phrase);
