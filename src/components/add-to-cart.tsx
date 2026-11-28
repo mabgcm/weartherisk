@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/components/providers";
+import { orderVariantImages, type VariantImage } from "@/lib/catalog/variant-images";
 
 export interface PickerVariant { id: number; title: string; price: number; available?: boolean; attributes: Record<string, string> }
 export interface PickerOptionGroup { type: string; label: string; values: string[] }
@@ -24,12 +25,19 @@ function colorHex(name: string): string | null {
   return COLOR_HEX[name.toLowerCase().trim()] ?? null;
 }
 
-export function AddToCart({ productId, title, image, variants, initialVariantId, optionGroups }: {
-  productId: string; title: string; image: string; variants: PickerVariant[]; initialVariantId?: number; optionGroups?: PickerOptionGroup[];
+export function AddToCart({ productId, title, image, variants, initialVariantId, optionGroups, allImages }: {
+  productId: string; title: string; image: string; variants: PickerVariant[]; initialVariantId?: number; optionGroups?: PickerOptionGroup[]; allImages?: VariantImage[];
 }) {
   const [variantId, setVariantId] = useState(initialVariantId ?? variants.find((variant) => variant.available !== false)?.id ?? variants[0]?.id ?? 0);
   const [added, setAdded] = useState(false);
-  const [pending, startTransition] = useTransition();
+  const [currentImage, setCurrentImage] = useState(image);
+
+  // Deep link: /products/<id>?variant=<id> preselects that variant on mount.
+  useEffect(() => {
+    const fromUrl = Number(new URLSearchParams(window.location.search).get("variant"));
+    if (Number.isInteger(fromUrl) && fromUrl > 0 && variants.some((variant) => variant.id === fromUrl)) changeVariant(fromUrl);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const selected = variants.find((variant) => variant.id === variantId);
   const { addItem } = useCart();
   const router = useRouter();
@@ -44,7 +52,14 @@ export function AddToCart({ productId, title, image, variants, initialVariantId,
   function changeVariant(id: number) {
     setVariantId(id);
     setAdded(false);
-    startTransition(() => router.replace(`/products/${productId}?variant=${id}`, { scroll: false }));
+    if (allImages?.length) {
+      const next = orderVariantImages(allImages, id);
+      if (next.length) setCurrentImage(next[0].src);
+    }
+    // Stay on the cached page: update the URL and tell the gallery to swap
+    // images without a server round-trip.
+    window.history.replaceState(null, "", `/products/${productId}?variant=${id}`);
+    window.dispatchEvent(new CustomEvent("wtr:variant-change", { detail: { productId, variantId: id } }));
   }
 
   function matchesAttributes(variant: PickerVariant, wanted: Record<string, string | undefined>) {
@@ -69,13 +84,15 @@ export function AddToCart({ productId, title, image, variants, initialVariantId,
   }
 
   function add(buyNow = false) {
-    if (pending || current?.available === false) return;
-    addItem({ productId, variantId: current!.id, title, variantTitle: current!.title, image, price: current!.price, quantity: 1 });
+    if (current?.available === false) return;
+    addItem({ productId, variantId: current!.id, title, variantTitle: current!.title, image: currentImage, price: current!.price, quantity: 1 });
     setAdded(true);
     if (buyNow) router.push("/checkout");
   }
 
-  return <div className="purchase-panel" aria-busy={pending}>
+  return <>
+    <p className="mt-5 text-lg font-bold">${(current.price / 100).toFixed(2)} CAD</p>
+    <div className="purchase-panel">
     {usePicker ? (
       <div className="variant-picker">
         {groups.map((group) => (
@@ -116,6 +133,7 @@ export function AddToCart({ productId, title, image, variants, initialVariantId,
       </>
     ) : null}
     {current.available === false && <p role="status" className="mt-3 text-sm text-black/60">This option is currently out of stock. Choose another option if available.</p>}
-    <div className="buy-actions"><button disabled={pending || current.available === false} onClick={() => add(false)} className="button-secondary">{added ? "Added to bag ✓" : "Add to bag"}</button><button disabled={pending || current.available === false} onClick={() => add(true)} className="button-primary">Buy now</button></div>
-  </div>;
+    <div className="buy-actions"><button disabled={current.available === false} onClick={() => add(false)} className="button-secondary">{added ? "Added to bag ✓" : "Add to bag"}</button><button disabled={current.available === false} onClick={() => add(true)} className="button-primary">Buy now</button></div>
+    </div>
+  </>;
 }

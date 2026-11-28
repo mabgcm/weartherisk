@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { orderVariantImages, type VariantImage } from "@/lib/catalog/variant-images";
 
 interface ProductImage {
   src: string;
@@ -11,15 +12,42 @@ interface ProductImage {
 interface ProductGalleryProps {
   title: string;
   images: ProductImage[];
+  productId: string;
+  allImages?: VariantImage[];
 }
 
-export function ProductGallery({ title, images }: ProductGalleryProps) {
+export function ProductGallery({ title, images: initialImages, productId, allImages }: ProductGalleryProps) {
+  const [images, setImages] = useState(initialImages);
   const defaultIndex =
     images.findIndex((item) => item.is_default) >= 0
       ? images.findIndex((item) => item.is_default)
       : 0;
 
-  const [selectedIndex, setSelectedIndex] = useState(defaultIndex);
+  const [selectedIndex, setSelectedIndex] = useState(() => {
+    const initialDefault = initialImages.findIndex((item) => item.is_default);
+    return initialDefault >= 0 ? initialDefault : 0;
+  });
+
+  // Follow variant picks instantly on the client: apply the ?variant= deep
+  // link once on mount, then listen for picks from the purchase panel.
+  useEffect(() => {
+    if (!allImages?.length) return;
+    const applyVariant = (variantId: number) => {
+      const next = orderVariantImages(allImages, variantId);
+      if (next.length) {
+        setImages(next);
+        setSelectedIndex(0);
+      }
+    };
+    const fromUrl = Number(new URLSearchParams(window.location.search).get("variant"));
+    if (Number.isInteger(fromUrl) && fromUrl > 0) applyVariant(fromUrl);
+    const onVariantChange = (event: Event) => {
+      const detail = (event as CustomEvent<{ productId: string; variantId: number }>).detail;
+      if (detail?.productId === productId) applyVariant(detail.variantId);
+    };
+    window.addEventListener("wtr:variant-change", onVariantChange);
+    return () => window.removeEventListener("wtr:variant-change", onVariantChange);
+  }, [allImages, productId]);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const thumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const closeRef = useRef<HTMLButtonElement>(null);
