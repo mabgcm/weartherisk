@@ -12,7 +12,7 @@ export interface PublishedReview {
   updatedAt: string | null;
 }
 
-const REVIEWS_TTL_MS = 5 * 60 * 1000;
+const REVIEWS_TTL_MS = 30 * 60 * 1000;
 
 const reviewsCache = new Map<string, { value: PublishedReview[]; expiresAt: number }>();
 const reviewsInFlight = new Map<string, Promise<PublishedReview[]>>();

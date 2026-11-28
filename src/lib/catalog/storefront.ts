@@ -6,7 +6,7 @@ import { getPrintifyBlueprint, getPrintifyProducts } from "@/lib/printify/client
 
 type StorefrontCatalog = Awaited<ReturnType<typeof buildStorefrontCatalog>>;
 
-const CATALOG_TTL_MS = 5 * 60 * 1000;
+const CATALOG_TTL_MS = 30 * 60 * 1000;
 
 let catalogCache: { value: StorefrontCatalog; expiresAt: number } | null = null;
 let catalogInFlight: Promise<StorefrontCatalog> | null = null;
