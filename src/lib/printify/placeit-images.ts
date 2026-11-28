@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: d26e2851d9922c81fa94fb979bb5d45e1ff90dc4)/**
+/**
  * Placeit model mockups (apparel): product id -> the hosted file name.
  * Files live on Vercel Blob under <PLACEIT_BLOB_BASE>/<file>.
  *
