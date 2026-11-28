@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+successfully downloaded text file (SHA: fe3a148d26f8fa45c972447935dec621130b0979)import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { PrintifyProduct } from "@/lib/printify/client";
@@ -9,6 +9,7 @@ import { getStorefrontCatalog } from "@/lib/catalog/storefront";
 import { toCardProduct } from "@/lib/catalog/card";
 import { SITE_NAME, absoluteUrl, safeJsonLd } from "@/lib/seo";
 import { StatementHero } from "@/components/statement-hero";
+import { placeitHeroImage } from "@/lib/printify/placeit-images";
 import { CollectionRail, ProductCard } from "@/components/collection-rail";
 
 export const revalidate = 300;
@@ -91,13 +92,16 @@ function hatHeroSlides(products: PrintifyProduct[]) {
   return slides;
 }
 
-/** Dad Stuff hero pick: the "10 Rules" tee, black colourway, its own front mockup. */
+/** Dad Stuff hero pick: the "10 Rules" tee — its approved hero image when one
+ * is set (Placeit dad in a garden BBQ scene), else its own front mockup. */
 function dadStuffHeroSlides(products: PrintifyProduct[]) {
   const dadStuff = collectionBySlug("dad-stuff");
   if (!dadStuff) return [];
   const items = productsForCollection(products, dadStuff);
   const tee = items.find((item) => item.title.includes("10 Rules") && !/long sleeve|sweatshirt/i.test(item.title)) ?? items[0];
   if (!tee) return [];
+  const heroImage = placeitHeroImage(tee.id);
+  if (heroImage) return [{ id: tee.id, title: tee.title, image: heroImage }];
   const blackIds = new Set(tee.variants.filter((variant) => /^black\b/i.test(variant.title)).map((variant) => variant.id));
   const image = mockupImageFor(tee, blackIds.size ? blackIds : undefined) ?? productImage(tee);
   return image ? [{ id: tee.id, title: tee.title, image: image.src }] : [];

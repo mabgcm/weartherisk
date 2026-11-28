@@ -1,4 +1,4 @@
-/**
+successfully downloaded text file (SHA: d26e2851d9922c81fa94fb979bb5d45e1ff90dc4)/**
  * Placeit model mockups (apparel): product id -> the hosted file name.
  * Files live on Vercel Blob under <PLACEIT_BLOB_BASE>/<file>.
  *
@@ -33,3 +33,20 @@ export const PLACEIT_MAIN_IMAGES: Record<string, string> = {
   // a16978, design at 90%). Approved by Matt 2026-11-27.
   "6b09d618d883035a53094844": "6b09d618d883035a53094844-main.webp",
 };
+
+/**
+ * Homepage hero overrides: product id -> hosted file name. When a product
+ * has a hero image here, the homepage hero uses it instead of the product's
+ * own mockups. Same Blob folder as the main images.
+ */
+export const PLACEIT_HERO_IMAGES: Record<string, string> = {
+  // "10 Rules for Dating My Daughter" tee — smiling dad (Placeit a15928,
+  // transparent render) composited into a garden BBQ party scene.
+  // Approved by Matt 2026-11-28.
+  "6b09d618d883035a53094844": "hero-dad-stuff-bbq.webp",
+};
+
+export function placeitHeroImage(productId: string): string | undefined {
+  const file = PLACEIT_HERO_IMAGES[productId];
+  return file ? `${PLACEIT_BLOB_BASE}/${file}` : undefined;
+}
