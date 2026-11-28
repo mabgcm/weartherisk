@@ -51,9 +51,11 @@ export default async function ProductPage({ params, searchParams }: Props) {
   const availableVariants = variants.filter((variant) => variant.is_available);
   const startingPrice = availableVariants.length ? Math.min(...availableVariants.map((variant) => variant.price)) : variants.length ? Math.min(...variants.map((variant) => variant.price)) : null;
   const description = plainText(product.description);
-  const { categories } = await getStorefrontCatalog().catch(() => ({ products: [], categories: [] }));
+  const [{ categories }, reviews] = await Promise.all([
+    getStorefrontCatalog().catch(() => ({ products: [], categories: [] })),
+    getPublishedReviews(product.id),
+  ]);
   const category = categories.find((item) => productBelongsToCategory(product, item));
-  const reviews = await getPublishedReviews(product.id);
   const structuredData = productStructuredData(product, category, reviews);
 
   return (
