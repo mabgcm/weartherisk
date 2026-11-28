@@ -50,3 +50,134 @@ export function placeitHeroImage(productId: string): string | undefined {
   const file = PLACEIT_HERO_IMAGES[productId];
   return file ? `${PLACEIT_BLOB_BASE}/${file}` : undefined;
 }
+
+/**
+ * Homepage-only coloured hat images (Matt, 2026-11-28): on the homepage,
+ * hat cards must never show the white colourway. Each entry is the hat's
+ * studio shot programmatically recoloured to one of the product's own
+ * dark colourways (background, shadow and emblem untouched). Product
+ * pages are NOT affected — they keep the original studio images.
+ * Files live on Vercel Blob under <HAT_BLOB_BASE>/<pid>-hero-color.webp.
+ */
+export const HAT_BLOB_BASE = "https://8ldzqw5nhl4tvlis.public.blob.vercel-storage.com/hats";
+
+export const COLORED_HAT_IMAGES: Record<string, string> = {
+  "6b052d983deddaecb50df69e": "6b052d983deddaecb50df69e-hero-color.webp", // Dark Navy — Rank 14 Embroidered Gamer Cap - Gold Helmet Ranked P
+  "6b052db4f9ea2359130acfe6": "6b052db4f9ea2359130acfe6-hero-color.webp", // Black — Grand Marshal Rank 14 Embroidered Gamer Cap - Allian
+  "6b052db50491c8b4e3098ebd": "6b052db50491c8b4e3098ebd-hero-color.webp", // Dark Grey — High Warlord Rank 14 Embroidered Gamer Cap - Horde R
+  "6b059303255f2587670dfe82": "6b059303255f2587670dfe82-hero-color.webp", // Navy — Jingle My Balls Trucker Hat - Funny Christmas Embroi
+  "6b0594202e2a32758a07fa48": "6b0594202e2a32758a07fa48-hero-color.webp", // Black — Santa I Can Explain Trucker Hat - Funny Christmas Em
+  "6b05942471915c76bb01be48": "6b05942471915c76bb01be48-hero-color.webp", // Red — Santa Comes More Than Once Trucker Hat - Funny Chris
+  "6b05942579eea2dd26067952": "6b05942579eea2dd26067952-hero-color.webp", // Black — Santa's Favorite Ho Ho Ho Trucker Hat - Funny Christ
+  "6b059429c326f489060ea628": "6b059429c326f489060ea628-hero-color.webp", // Evergreen — I Like My Candy Canes Extra Thick Trucker Hat - Funn
+  "6b05942c0c2e2f57c80540ec": "6b05942c0c2e2f57c80540ec-hero-color.webp", // Black — Santa Fill My Holes Trucker Hat - Funny Christmas Em
+  "6b059f90c7365a73120b92ed": "6b059f90c7365a73120b92ed-hero-color.webp", // Dark Navy — Rank 13 Embroidered Gamer Cap - Gold Helmet Ranked P
+  "6b059f91c7365a73120b92f1": "6b059f91c7365a73120b92f1-hero-color.webp", // Black — Field Marshal Rank 13 Embroidered Gamer Cap - Allian
+  "6b059f9279eea2dd260686e9": "6b059f9279eea2dd260686e9-hero-color.webp", // Dark Grey — Warlord Rank 13 Embroidered Gamer Cap - Horde Ranked
+  "6b059f941a2e320a920c93c3": "6b059f941a2e320a920c93c3-hero-color.webp", // Dark Navy — Rank 12 Embroidered Gamer Cap - Gold Helmet Ranked P
+  "6b059f951a2e320a920c93c7": "6b059f951a2e320a920c93c7-hero-color.webp", // Black — Marshal Rank 12 Embroidered Gamer Cap - Alliance Ran
+  "6b059f9729eb11b76c027147": "6b059f9729eb11b76c027147-hero-color.webp", // Dark Grey — General Rank 12 Embroidered Gamer Cap - Horde Ranked
+  "6b05a45d29eb11b76c02769a": "6b05a45d29eb11b76c02769a-hero-color.webp", // Dark Navy — Rank 11 Embroidered Gamer Cap - Gold Fist Ranked PvP
+  "6b05a45e5712d1b06103bd13": "6b05a45e5712d1b06103bd13-hero-color.webp", // Black — Commander Rank 11 Embroidered Gamer Cap - Alliance R
+  "6b05a4605d6fc846fa091c2f": "6b05a4605d6fc846fa091c2f-hero-color.webp", // Dark Grey — Lieutenant General Rank 11 Embroidered Gamer Cap - H
+  "6b05a4615712d1b06103bd17": "6b05a4615712d1b06103bd17-hero-color.webp", // Dark Navy — Rank 10 Embroidered Gamer Cap - Gold Fist Ranked PvP
+  "6b05a463c326f489060eb851": "6b05a463c326f489060eb851-hero-color.webp", // Black — Lieutenant Commander Rank 10 Embroidered Gamer Cap -
+  "6b05a46479eea2dd26068c32": "6b05a46479eea2dd26068c32-hero-color.webp", // Dark Grey — Champion Rank 10 Embroidered Gamer Cap - Horde Ranke
+  "6b05a4661a2e320a920c98bc": "6b05a4661a2e320a920c98bc-hero-color.webp", // Dark Navy — Rank 9 Embroidered Gamer Cap - Shield and Sword Rank
+  "6b05a4675712d1b06103bd23": "6b05a4675712d1b06103bd23-hero-color.webp", // Black — Knight-Champion Rank 9 Embroidered Gamer Cap - Allia
+  "6b05a4691a2e320a920c98c1": "6b05a4691a2e320a920c98c1-hero-color.webp", // Dark Grey — Centurion Rank 9 Embroidered Gamer Cap - Horde Ranke
+  "6b05a46ac326f489060eb858": "6b05a46ac326f489060eb858-hero-color.webp", // Dark Navy — Rank 8 Embroidered Gamer Cap - Sword and Bars Ranked
+  "6b05a46c79eea2dd26068c3b": "6b05a46c79eea2dd26068c3b-hero-color.webp", // Black — Knight-Captain Rank 8 Embroidered Gamer Cap - Allian
+  "6b05a46dc326f489060eb85e": "6b05a46dc326f489060eb85e-hero-color.webp", // Dark Grey — Legionnaire Rank 8 Embroidered Gamer Cap - Horde Ran
+  "6b05a46f5712d1b06103bd33": "6b05a46f5712d1b06103bd33-hero-color.webp", // Dark Navy — Rank 7 Embroidered Gamer Cap - Sword and Bar Ranked 
+  "6b05a470c326f489060eb86b": "6b05a470c326f489060eb86b-hero-color.webp", // Black — Knight-Lieutenant Rank 7 Embroidered Gamer Cap - All
+  "6b05a4715d6fc846fa091c50": "6b05a4715d6fc846fa091c50-hero-color.webp", // Dark Grey — Blood Guard Rank 7 Embroidered Gamer Cap - Horde Ran
+  "6b05a473c7365a73120b986c": "6b05a473c7365a73120b986c-hero-color.webp", // Dark Navy — Rank 6 Embroidered Gamer Cap - Sword Ranked PvP Hat
+  "6b05a4745d6fc846fa091c56": "6b05a4745d6fc846fa091c56-hero-color.webp", // Black — Knight Rank 6 Embroidered Gamer Cap - Alliance Ranke
+  "6b05a476889aabe3d803a110": "6b05a476889aabe3d803a110-hero-color.webp", // Dark Grey — Stone Guard Rank 6 Embroidered Gamer Cap - Horde Ran
+  "6b05a4783a5ece913d030ba3": "6b05a4783a5ece913d030ba3-hero-color.webp", // Dark Navy — Rank 5 Embroidered Gamer Cap - Three Chevron Ranked 
+  "6b05a479255f2587670e1175": "6b05a479255f2587670e1175-hero-color.webp", // Black — Sergeant Major Rank 5 Embroidered Gamer Cap - Allian
+  "6b05a47b1a2e320a920c98e0": "6b05a47b1a2e320a920c98e0-hero-color.webp", // Dark Grey — First Sergeant Rank 5 Embroidered Gamer Cap - Horde 
+  "6b05a47c5d6fc846fa091c70": "6b05a47c5d6fc846fa091c70-hero-color.webp", // Dark Navy — Rank 4 Embroidered Gamer Cap - Two Chevron Ranked Pv
+  "6b05a47eddedb0d8590c4929": "6b05a47eddedb0d8590c4929-hero-color.webp", // Black — Master Sergeant Rank 4 Embroidered Gamer Cap - Allia
+  "6b05a47f5d6fc846fa091c77": "6b05a47f5d6fc846fa091c77-hero-color.webp", // Dark Grey — Senior Sergeant Rank 4 Embroidered Gamer Cap - Horde
+  "6b05a4811a2e320a920c98e9": "6b05a4811a2e320a920c98e9-hero-color.webp", // Dark Navy — Rank 3 Embroidered Gamer Cap - Three Chevron Ranked 
+  "6b05a4831a2e320a920c98eb": "6b05a4831a2e320a920c98eb-hero-color.webp", // Black — Sergeant Rank 3 Embroidered Gamer Cap - Alliance Ran
+  "6b05a484ddedb0d8590c492e": "6b05a484ddedb0d8590c492e-hero-color.webp", // Dark Grey — Sergeant Rank 3 Embroidered Gamer Cap - Horde Ranked
+  "6b05a486c326f489060eb88f": "6b05a486c326f489060eb88f-hero-color.webp", // Dark Navy — Rank 2 Embroidered Gamer Cap - Two Chevron Ranked Pv
+  "6b05a4873deddaecb50e83b6": "6b05a4873deddaecb50e83b6-hero-color.webp", // Black — Corporal Rank 2 Embroidered Gamer Cap - Alliance Ran
+  "6b05a489ddedb0d8590c4939": "6b05a489ddedb0d8590c4939-hero-color.webp", // Dark Grey — Grunt Rank 2 Embroidered Gamer Cap - Horde Ranked Ha
+  "6b05a48a5d6fc846fa091c93": "6b05a48a5d6fc846fa091c93-hero-color.webp", // Dark Navy — Rank 1 Embroidered Gamer Cap - Chevron Ranked PvP Ha
+  "6b05a48cfb3b556d1c044522": "6b05a48cfb3b556d1c044522-hero-color.webp", // Black — Private Rank 1 Embroidered Gamer Cap - Alliance Rank
+  "6b05a48d5d6fc846fa091c98": "6b05a48d5d6fc846fa091c98-hero-color.webp", // Dark Grey — Scout Rank 1 Embroidered Gamer Cap - Horde Ranked Ha
+  "6b05ade5704aab0a6e013dd9": "6b05ade5704aab0a6e013dd9-hero-color.webp", // Dark Navy — Warrior Class Embroidered Gamer Cap - WoW Class Icon
+  "6b05ade71a2e320a920ca2c3": "6b05ade71a2e320a920ca2c3-hero-color.webp", // Black — Paladin Class Embroidered Gamer Cap - WoW Class Icon
+  "6b05ade8fb3b556d1c044dd0": "6b05ade8fb3b556d1c044dd0-hero-color.webp", // Dark Grey — Hunter Class Embroidered Gamer Cap - WoW Class Icon 
+  "6b05adee90b1001612030abd": "6b05adee90b1001612030abd-hero-color.webp", // Dark Navy — Death Knight Class Embroidered Gamer Cap - WoW Class
+  "6b05adefe50eaed630032f10": "6b05adefe50eaed630032f10-hero-color.webp", // Black — Shaman Class Embroidered Gamer Cap - WoW Class Icon 
+  "6b05adf1704aab0a6e013dfc": "6b05adf1704aab0a6e013dfc-hero-color.webp", // Dark Grey — Mage Class Embroidered Gamer Cap - WoW Class Icon Ha
+  "6b05adf41a2e320a920ca2df": "6b05adf41a2e320a920ca2df-hero-color.webp", // Dark Navy — Warlock Class Embroidered Gamer Cap - WoW Class Icon
+  "6b05adf63deddaecb50e8d10": "6b05adf63deddaecb50e8d10-hero-color.webp", // Black — Monk Class Embroidered Gamer Cap - WoW Class Icon Ha
+  "6b05adf731943397db0ecc45": "6b05adf731943397db0ecc45-hero-color.webp", // Dark Grey — Druid Class Embroidered Gamer Cap - WoW Class Icon H
+  "6b05adf91a2e320a920ca2e1": "6b05adf91a2e320a920ca2e1-hero-color.webp", // Dark Navy — Demon Hunter Class Embroidered Gamer Cap - WoW Class
+  "6b05adfac326f489060ec196": "6b05adfac326f489060ec196-hero-color.webp", // Black — Evoker Class Embroidered Gamer Cap - WoW Class Icon 
+  "6b05af2831943397db0ecda7": "6b05af2831943397db0ecda7-hero-color.webp", // Charcoal — For the Horde Trucker Hat - WoW Embroidered Gamer Sn
+  "6b05af2a79eea2dd260696e6": "6b05af2a79eea2dd260696e6-hero-color.webp", // Navy — For the Alliance Trucker Hat - WoW Embroidered Gamer
+  "6b05af2c79eea2dd260696e7": "6b05af2c79eea2dd260696e7-hero-color.webp", // Black — Lok'tar Ogar Trucker Hat - WoW Embroidered Gamer Sna
+  "6b05af2e71915c76bb01dba4": "6b05af2e71915c76bb01dba4-hero-color.webp", // Charcoal — Zug Zug Trucker Hat - WoW Embroidered Gamer Snapback
+  "6b05af3079eea2dd260696ec": "6b05af3079eea2dd260696ec-hero-color.webp", // Navy — You Are Not Prepared Trucker Hat - WoW Embroidered G
+  "6b05af323deddaecb50e8e75": "6b05af323deddaecb50e8e75-hero-color.webp", // Black — Leeroy Jenkins Trucker Hat - WoW Embroidered Gamer S
+  "6b05af3490b1001612030c53": "6b05af3490b1001612030c53-hero-color.webp", // Charcoal — Raid Dad Trucker Hat - WoW Embroidered Gamer Snapbac
+  "6b05af35255f2587670e1c1a": "6b05af35255f2587670e1c1a-hero-color.webp", // Navy — Corpse Run Trucker Hat - WoW Embroidered Gamer Snapb
+  "6b05b36579eea2dd26069c43": "6b05b36579eea2dd26069c43-hero-color.webp", // Black — Alliance Lion Crest Embroidered Gamer Cap - WoW Fact
+  "6b05b36779eea2dd26069c48": "6b05b36779eea2dd26069c48-hero-color.webp", // Dark Grey — Alliance Lion Crest Badge Embroidered Gamer Cap - Wo
+  "6b05b3693581405ccc0bfc37": "6b05b3693581405ccc0bfc37-hero-color.webp", // Dark Navy — Helm of Domination Embroidered Gamer Cap - WoW Lich 
+  "6b05b36ae50eaed63003351a": "6b05b36ae50eaed63003351a-hero-color.webp", // Black — Frostmourne Embroidered Gamer Cap - WoW Legendary Sw
+  "6b05b36c3581405ccc0bfc38": "6b05b36c3581405ccc0bfc38-hero-color.webp", // Dark Grey — Ashbringer Embroidered Gamer Cap - WoW Legendary Swo
+  "6b05b36dc326f489060ec750": "6b05b36dc326f489060ec750-hero-color.webp", // Dark Navy — Doomhammer Embroidered Gamer Cap - WoW Legendary Ham
+  "6b05b36e31943397db0ed1f0": "6b05b36e31943397db0ed1f0-hero-color.webp", // Black — Thunderfury Embroidered Gamer Cap - WoW Legendary Sw
+  "6b05b3703deddaecb50e9338": "6b05b3703deddaecb50e9338-hero-color.webp", // Dark Grey — Murloc Embroidered Gamer Cap - WoW Murloc Hat
+  "6b05b3713deddaecb50e933b": "6b05b3713deddaecb50e933b-hero-color.webp", // Dark Navy — Hearthstone Embroidered Gamer Cap - WoW Hearthstone 
+  "6b05b3733deddaecb50e933e": "6b05b3733deddaecb50e933e-hero-color.webp", // Black — Tank Role Embroidered Gamer Cap - WoW Raid Role Hat
+  "6b05b374fb3b556d1c04543d": "6b05b374fb3b556d1c04543d-hero-color.webp", // Dark Grey — Healer Role Embroidered Gamer Cap - WoW Raid Role Ha
+  "6b05b376704aab0a6e0144dd": "6b05b376704aab0a6e0144dd-hero-color.webp", // Dark Navy — DPS Role Embroidered Gamer Cap - WoW Raid Role Hat
+  "6b05b3770e49f511120925f9": "6b05b3770e49f511120925f9-hero-color.webp", // Black — Dwarf Race Crest Embroidered Gamer Cap - WoW Race Ha
+  "6b05b379c326f489060ec759": "6b05b379c326f489060ec759-hero-color.webp", // Dark Grey — Night Elf Race Crest Embroidered Gamer Cap - WoW Rac
+  "6b05b37ac326f489060ec75b": "6b05b37ac326f489060ec75b-hero-color.webp", // Dark Navy — Gnome Race Crest Embroidered Gamer Cap - WoW Race Ha
+  "6b05b37b3deddaecb50e934a": "6b05b37b3deddaecb50e934a-hero-color.webp", // Black — Orc Race Crest Embroidered Gamer Cap - WoW Race Hat
+  "6b05b37d3a5ece913d031af0": "6b05b37d3a5ece913d031af0-hero-color.webp", // Dark Grey — Forsaken Race Crest Embroidered Gamer Cap - WoW Race
+  "6b05b37f31943397db0ed201": "6b05b37f31943397db0ed201-hero-color.webp", // Dark Navy — Tauren Race Crest Embroidered Gamer Cap - WoW Race H
+  "6b05b3800e49f51112092605": "6b05b3800e49f51112092605-hero-color.webp", // Black — Troll Race Crest Embroidered Gamer Cap - WoW Race Ha
+  "6b05b3823a5ece913d031af4": "6b05b3823a5ece913d031af4-hero-color.webp", // Dark Grey — Blood Elf Race Crest Embroidered Gamer Cap - WoW Rac
+  "6b05b3833deddaecb50e9354": "6b05b3833deddaecb50e9354-hero-color.webp", // Dark Navy — Draenei Race Crest Embroidered Gamer Cap - WoW Race 
+  "6b05b38579eea2dd26069c74": "6b05b38579eea2dd26069c74-hero-color.webp", // Black — Pandaren Race Crest Embroidered Gamer Cap - WoW Race
+  "6b07140517eaf170f100e235": "6b07140517eaf170f100e235-hero-color.webp", // Charcoal — Iron Rank Printed Trucker Hat - LoL Gamer Cap
+  "6b07140d17eaf170f100e249": "6b07140d17eaf170f100e249-hero-color.webp", // Black — Bronze Rank Printed Trucker Hat - LoL Gamer Cap
+  "6b0714170a19c3bd3009cc29": "6b0714170a19c3bd3009cc29-hero-color.webp", // Charcoal — Silver Rank Printed Trucker Hat - LoL Gamer Cap
+  "6b07142272b7651d8a0d0250": "6b07142272b7651d8a0d0250-hero-color.webp", // Black — Gold Rank Printed Trucker Hat - LoL Gamer Cap
+  "6b07142a2bf7b856ae0a0f6f": "6b07142a2bf7b856ae0a0f6f-hero-color.webp", // Charcoal — Platinum Rank Printed Trucker Hat - LoL Gamer Cap
+  "6b07143366474dee8f056c57": "6b07143366474dee8f056c57-hero-color.webp", // Black — Emerald Rank Printed Trucker Hat - LoL Gamer Cap
+  "6b07143c72b7651d8a0d027f": "6b07143c72b7651d8a0d027f-hero-color.webp", // Charcoal — Diamond Rank Printed Trucker Hat - LoL Gamer Cap
+  "6b07144617eaf170f100e298": "6b07144617eaf170f100e298-hero-color.webp", // Black — Master Rank Printed Trucker Hat - LoL Gamer Cap
+  "6b07144f94da02a36208af1c": "6b07144f94da02a36208af1c-hero-color.webp", // Charcoal — Grandmaster Rank Printed Trucker Hat - LoL Gamer Cap
+  "6b07145894da02a36208af2a": "6b07145894da02a36208af2a-hero-color.webp", // Black — Challenger Rank Printed Trucker Hat - LoL Gamer Cap
+  "6b072abd7cf00fd59d01a9b4": "6b072abd7cf00fd59d01a9b4-hero-color.webp", // Charcoal — Rank 1 Printed Trucker Hat - WoW Gamer Cap
+  "6b072ac43654ea26a402108a": "6b072ac43654ea26a402108a-hero-color.webp", // Black — Rank 2 Printed Trucker Hat - WoW Gamer Cap
+  "6b072aca078b6146180c036b": "6b072aca078b6146180c036b-hero-color.webp", // Charcoal — Rank 3 Printed Trucker Hat - WoW Gamer Cap
+  "6b072ad1fde4b92e8a047d2c": "6b072ad1fde4b92e8a047d2c-hero-color.webp", // Black — Rank 4 Printed Trucker Hat - WoW Gamer Cap
+  "6b072ad7fbd2e149af00e096": "6b072ad7fbd2e149af00e096-hero-color.webp", // Charcoal — Rank 5 Printed Trucker Hat - WoW Gamer Cap
+  "6b072adea9e4052d7300f8c9": "6b072adea9e4052d7300f8c9-hero-color.webp", // Black — Rank 6 Printed Trucker Hat - WoW Gamer Cap
+  "6b072ae488dd636bed078c95": "6b072ae488dd636bed078c95-hero-color.webp", // Charcoal — Rank 7 Printed Trucker Hat - WoW Gamer Cap
+  "6b072aeb31aa8d3ed10b1883": "6b072aeb31aa8d3ed10b1883-hero-color.webp", // Black — Rank 8 Printed Trucker Hat - WoW Gamer Cap
+  "6b072af1c6bc73e2d805a622": "6b072af1c6bc73e2d805a622-hero-color.webp", // Charcoal — Rank 9 Printed Trucker Hat - WoW Gamer Cap
+  "6b072af7ee8120dbb70b9f8b": "6b072af7ee8120dbb70b9f8b-hero-color.webp", // Black — Rank 10 Printed Trucker Hat - WoW Gamer Cap
+  "6b072afea9e4052d7300f8e1": "6b072afea9e4052d7300f8e1-hero-color.webp", // Charcoal — Rank 11 Printed Trucker Hat - WoW Gamer Cap
+  "6b072b033654ea26a40210da": "6b072b033654ea26a40210da-hero-color.webp", // Black — Rank 12 Printed Trucker Hat - WoW Gamer Cap
+  "6b072b0ac6bc73e2d805a636": "6b072b0ac6bc73e2d805a636-hero-color.webp", // Charcoal — Rank 13 Printed Trucker Hat - WoW Gamer Cap
+  "6b072b11fbd2e149af00e0c1": "6b072b11fbd2e149af00e0c1-hero-color.webp", // Black — Rank 14 Printed Trucker Hat - WoW Gamer Cap
+};
+
+export function coloredHatImage(productId: string): string | undefined {
+  const file = COLORED_HAT_IMAGES[productId];
+  return file ? `${HAT_BLOB_BASE}/${file}` : undefined;
+}

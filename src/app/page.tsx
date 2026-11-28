@@ -9,7 +9,7 @@ import { getStorefrontCatalog } from "@/lib/catalog/storefront";
 import { toCardProduct } from "@/lib/catalog/card";
 import { SITE_NAME, absoluteUrl, safeJsonLd } from "@/lib/seo";
 import { StatementHero } from "@/components/statement-hero";
-import { placeitHeroImage } from "@/lib/printify/placeit-images";
+import { coloredHatImage, placeitHeroImage } from "@/lib/printify/placeit-images";
 import { CollectionRail, ProductCard } from "@/components/collection-rail";
 
 export const revalidate = 300;
@@ -21,6 +21,15 @@ export const metadata: Metadata = {
 
 function productImage(product: PrintifyProduct) {
   return product.images.find((image) => image.is_default) ?? product.images[0];
+}
+
+/** Homepage cards show hats in a coloured colourway — never the white studio
+ * shot (white hats wash out against the light backdrop). Product pages keep
+ * the original studio gallery; only homepage card images are swapped. */
+function homepageCard(product: PrintifyProduct) {
+  const card = toCardProduct(product);
+  const colored = coloredHatImage(card.id);
+  return colored ? { ...card, image: colored } : card;
 }
 
 /** Deterministic weekly pick so the "phrase of the week" rotates every Monday. */
@@ -146,7 +155,7 @@ export default async function Home() {
       {collections.length > 0 && (
         <div id="collections">
           {collections.map(({ collection, products: items }) => (
-            <CollectionRail key={collection.slug} collection={collection} products={items.slice(0, 16).map(toCardProduct)} />
+            <CollectionRail key={collection.slug} collection={collection} products={items.slice(0, 16).map(homepageCard)} />
           ))}
         </div>
       )}
@@ -154,7 +163,7 @@ export default async function Home() {
       {giftCollections.length > 0 && (
         <div id="gifts">
           {giftCollections.map(({ collection, products: items }) => (
-            <CollectionRail key={collection.slug} collection={collection} products={items.slice(0, 16).map(toCardProduct)} />
+            <CollectionRail key={collection.slug} collection={collection} products={items.slice(0, 16).map(homepageCard)} />
           ))}
         </div>
       )}
@@ -169,7 +178,7 @@ export default async function Home() {
             <Link href="/search?sort=new" className="text-link">View all <span aria-hidden="true">→</span></Link>
           </div>
           <div className="fresh-rail">
-            {fresh.map((product) => <ProductCard key={product.id} product={toCardProduct(product)} />)}
+            {fresh.map((product) => <ProductCard key={product.id} product={homepageCard(product)} />)}
           </div>
         </section>
       )}
@@ -207,7 +216,7 @@ export default async function Home() {
         )}
         {products.length ? (
           <div id="product-grid" className="risk-product-grid">
-            {products.slice(0, 8).map((product) => <ProductCard key={product.id} product={toCardProduct(product)} />)}
+            {products.slice(0, 8).map((product) => <ProductCard key={product.id} product={homepageCard(product)} />)}
           </div>
         ) : (
           <div className="risk-empty">
