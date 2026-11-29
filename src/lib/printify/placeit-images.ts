@@ -52,6 +52,71 @@ export function placeitHeroImage(productId: string): string | undefined {
 }
 
 /**
+ * Homepage card flip media (Matt, 2026-11-28): a card leads with a Placeit
+ * model shot on a plain white background; on hover (desktop) or first tap
+ * (mobile) the card flips horizontally to the same product in a real-life
+ * scene — a still, or a video when one was produced. Files live on Vercel
+ * Blob under <PLACEIT_BLOB_BASE>/ as <pid>-card-front.webp /
+ * <pid>-card-back.webp / <pid>-card-back.mp4. Homepage only; product pages
+ * keep the PLACEIT_MAIN_IMAGES behaviour. Every entry is shown to Matt and
+ * approved before it goes live.
+ */
+export interface PlaceitCardFlip {
+  front: string;
+  back?: string;
+  backVideo?: string;
+}
+
+export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
+  // Batch 1 — approved by Matt 2026-11-29.
+  // "Santa Knows You've Been a Bitch" women's tee — front m54181 (plain
+  // grey wall), back m54212 (night street).
+  "6b04c88be6806f6d580eb64d": {
+    front: "6b04c88be6806f6d580eb64d-card-front.webp",
+    back: "6b04c88be6806f6d580eb64d-card-back.webp",
+  },
+  // "Vintage Sanita" women's tee — front m54180 (window), back is the
+  // a12858 street-wall VIDEO.
+  "6b04c66adda1530587047287": {
+    front: "6b04c66adda1530587047287-card-front.webp",
+    backVideo: "6b04c66adda1530587047287-card-back.mp4",
+  },
+  // "Santa Knows" women's sweatshirt — front m54177 (window), back
+  // a17917 (forest, real crewneck).
+  "6b04c88ed13463e4e0048aec": {
+    front: "6b04c88ed13463e4e0048aec-card-front.webp",
+    back: "6b04c88ed13463e4e0048aec-card-back.webp",
+  },
+  // "10 Rules for Dating My Daughter" tee — front m50067, back 32841
+  // (rusty wall). Tall text design at ~65% scale so every rule reads.
+  "6b09d618d883035a53094844": {
+    front: "6b09d618d883035a53094844-card-front.webp",
+    back: "6b09d618d883035a53094844-card-back.webp",
+  },
+  // "Crazy Daughter" tee — front m50062, back 16902a (street crossing),
+  // both at ~68% scale so the full text fits.
+  "6b098d354b818ea3e20f5f9e": {
+    front: "6b098d354b818ea3e20f5f9e-card-front.webp",
+    back: "6b098d354b818ea3e20f5f9e-card-back.webp",
+  },
+  // "To My Dear Son-in-Law" tee — front m50067, back m11214 (80s neon).
+  "6b09cda63249c47ffd02c500": {
+    front: "6b09cda63249c47ffd02c500-card-front.webp",
+    back: "6b09cda63249c47ffd02c500-card-back.webp",
+  },
+};
+
+export function placeitCardFlip(productId: string): { front: string; back?: string; backVideo?: string } | undefined {
+  const entry = PLACEIT_CARD_FLIPS[productId];
+  if (!entry) return undefined;
+  return {
+    front: `${PLACEIT_BLOB_BASE}/${entry.front}`,
+    back: entry.back ? `${PLACEIT_BLOB_BASE}/${entry.back}` : undefined,
+    backVideo: entry.backVideo ? `${PLACEIT_BLOB_BASE}/${entry.backVideo}` : undefined,
+  };
+}
+
+/**
  * Homepage-only coloured hat images (Matt, 2026-11-28): on the homepage,
  * hat cards must never show the white colourway. Each entry is the hat's
  * studio shot programmatically recoloured to one of the product's own

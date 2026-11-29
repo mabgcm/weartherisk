@@ -9,7 +9,7 @@ import { getStorefrontCatalog } from "@/lib/catalog/storefront";
 import { toCardProduct } from "@/lib/catalog/card";
 import { SITE_NAME, absoluteUrl, safeJsonLd } from "@/lib/seo";
 import { StatementHero } from "@/components/statement-hero";
-import { coloredHatImage, placeitHeroImage } from "@/lib/printify/placeit-images";
+import { coloredHatImage, placeitCardFlip, placeitHeroImage } from "@/lib/printify/placeit-images";
 import { CollectionRail, ProductCard } from "@/components/collection-rail";
 
 export const revalidate = 300;
@@ -29,7 +29,9 @@ function productImage(product: PrintifyProduct) {
 function homepageCard(product: PrintifyProduct) {
   const card = toCardProduct(product);
   const colored = coloredHatImage(card.id);
-  return colored ? { ...card, image: colored } : card;
+  const withHat = colored ? { ...card, image: colored } : card;
+  const flip = placeitCardFlip(card.id);
+  return flip ? { ...withHat, image: flip.front, flipImage: flip.back ?? null, flipVideo: flip.backVideo ?? null } : withHat;
 }
 
 /** Deterministic weekly pick so the "phrase of the week" rotates every Monday. */

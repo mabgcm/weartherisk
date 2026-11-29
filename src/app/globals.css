@@ -83,6 +83,21 @@ h1,h2,h3 { text-wrap:balance; }
 .risk-product-image img { padding:12px; }
 .risk-product-card h3 { margin:12px 0 6px;font-size:13px;font-weight:650;line-height:1.5; }
 .risk-product-card p { margin:0;color:var(--muted);font-size:12px; }
+/* Card flip: front is a model shot on white; on hover (desktop) or first tap
+   (mobile) the card flips horizontally to a real-life scene still or video. */
+.card-flip { perspective:1200px; }
+.card-flip-inner { position:absolute;inset:0;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.7,.3,1); }
+.card-flip-face { position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#ffffff; }
+.card-flip-face img { padding:0; }
+.card-flip-back { transform:rotateY(180deg); }
+.card-flip-back video { position:absolute;inset:0;width:100%;height:100%;object-fit:cover; }
+.card-flip.is-flipped .card-flip-inner { transform:rotateY(180deg); }
+@media (hover:hover) and (pointer:fine) {
+  .risk-product-card:hover .card-flip-inner { transform:rotateY(180deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-flip-inner { transition:none; }
+}
 .risk-empty { padding:48px 20px;border:1px solid var(--line);text-align:center; }
 .risk-empty h3 { margin:0;font-size:24px; }
 .risk-empty p { margin:16px auto;max-width:420px;font-size:14px;color:var(--muted);line-height:1.7; }

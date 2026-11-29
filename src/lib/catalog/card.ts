@@ -10,6 +10,10 @@ export interface CardProduct {
   id: string;
   title: string;
   image: string | null;
+  /** Real-life-scene still revealed when the card flips (hover / tap); homepage only. */
+  flipImage?: string | null;
+  /** Real-life-scene video revealed when the card flips, when one was produced. */
+  flipVideo?: string | null;
   /** Lowest enabled + available variant price in dollars; null when none. */
   price: number | null;
 }
