@@ -68,24 +68,27 @@ export interface PlaceitCardFlip {
 }
 
 export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
-  // Batch 1 — approved by Matt 2026-11-29.
+  // Batch 1 — approved by Matt 2026-11-29. Christmas trio re-rendered in
+  // BLACK garments (v2 files) and approved 2026-11-29: no white garments
+  // in card media, and front/back are the SAME model (Placeit WPPC).
   // "Santa Knows You've Been a Bitch" women's tee — front m54181 (plain
-  // grey wall), back m54212 (night street).
+  // grey wall), back m54212 (night street), black tee.
   "6b04c88be6806f6d580eb64d": {
-    front: "6b04c88be6806f6d580eb64d-card-front.webp",
-    back: "6b04c88be6806f6d580eb64d-card-back.webp",
+    front: "6b04c88be6806f6d580eb64d-card-front-v2.webp",
+    back: "6b04c88be6806f6d580eb64d-card-back-v2.webp",
   },
-  // "Vintage Sanita" women's tee — front m54180 (window), back is the
-  // a12858 street-wall VIDEO.
+  // "Vintage Sanita" women's tee — front m54180 (window), back m54212
+  // (night street), black tee. (The a12858 video's model has no plain
+  // still on Placeit, so the video was dropped for the same-model rule.)
   "6b04c66adda1530587047287": {
-    front: "6b04c66adda1530587047287-card-front.webp",
-    backVideo: "6b04c66adda1530587047287-card-back.mp4",
+    front: "6b04c66adda1530587047287-card-front-v2.webp",
+    back: "6b04c66adda1530587047287-card-back-v2.webp",
   },
   // "Santa Knows" women's sweatshirt — front m54177 (window), back
-  // a17917 (forest, real crewneck).
+  // m54204 (night street), black sweatshirt.
   "6b04c88ed13463e4e0048aec": {
-    front: "6b04c88ed13463e4e0048aec-card-front.webp",
-    back: "6b04c88ed13463e4e0048aec-card-back.webp",
+    front: "6b04c88ed13463e4e0048aec-card-front-v2.webp",
+    back: "6b04c88ed13463e4e0048aec-card-back-v2.webp",
   },
   // "10 Rules for Dating My Daughter" tee — front m50067, back 32841
   // (rusty wall). Tall text design at ~65% scale so every rule reads.
