@@ -10,7 +10,7 @@ export interface CardProduct {
   id: string;
   title: string;
   image: string | null;
-  /** Real-life-scene still revealed when the card flips (hover / tap); homepage only. */
+  /** Real-life-scene still revealed when the card flips (hover / tap). */
   flipImage?: string | null;
   /** Real-life-scene video revealed when the card flips, when one was produced. */
   flipVideo?: string | null;

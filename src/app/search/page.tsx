@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { CollectionCard } from "@/components/collection-card";
+import { placeitCardFlip } from "@/lib/printify/placeit-images";
 import type { PrintifyProduct } from "@/lib/printify/client";
 import { newArrivals } from "@/lib/catalog/collections";
 import { getStorefrontCatalog } from "@/lib/catalog/storefront";
@@ -62,12 +63,9 @@ export default async function SearchPage({ searchParams }: Props) {
               {results.map((product) => {
                 const image = imageFor(product);
                 const price = priceFor(product);
+                const flip = placeitCardFlip(product.id);
                 return (
-                  <Link href={`/products/${product.id}`} className="collection-product" key={product.id}>
-                    <div>{image && <Image src={image.src} alt={product.title} fill sizes="(min-width: 1000px) 25vw, (min-width: 600px) 33vw, 50vw" className="object-contain" />}</div>
-                    <h3>{product.title}</h3>
-                    <p>{price === null ? "See options" : `From $${(price / 100).toFixed(2)}`}</p>
-                  </Link>
+                  <CollectionCard key={product.id} href={`/products/${product.id}`} title={product.title} image={flip ? flip.front : image?.src ?? null} flipImage={flip?.back ?? null} flipVideo={flip?.backVideo ?? null} priceText={price === null ? "See options" : `From $${(price / 100).toFixed(2)}`} />
                 );
               })}
             </div>
