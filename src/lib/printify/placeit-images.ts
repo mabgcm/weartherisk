@@ -157,6 +157,24 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
     front: "6b04c66de6806f6d580eb460-card-front.webp",
     back: "6b04c66de6806f6d580eb460-card-back.webp",
   },
+  // "Vintage Santa Christmas T-Shirt" — Model MCH: front 28432
+  // (studio, background whitened), back a15931 (sunlit street).
+  "6b04c4c3dda1530587047094": {
+    front: "6b04c4c3dda1530587047094-card-front.webp",
+    back: "6b04c4c3dda1530587047094-card-back.webp",
+  },
+  // "Vintage Sanita Christmas Hoodie" — Model WLS: front 24294
+  // (studio), back 24311 (fire-station parking lot).
+  "6b04c66f0a62aa83c9101231": {
+    front: "6b04c66f0a62aa83c9101231-card-front.webp",
+    back: "6b04c66f0a62aa83c9101231-card-back.webp",
+  },
+  // "Santa Knows You've Been A Bitch Hoodie" — Model WLS: front 24294
+  // (studio), back 24311 (fire-station parking lot).
+  "6b04c89032ab283d4e0316e3": {
+    front: "6b04c89032ab283d4e0316e3-card-front.webp",
+    back: "6b04c89032ab283d4e0316e3-card-back.webp",
+  },
 };
 
 export function placeitCardFlip(productId: string): { front: string; back?: string; backVideo?: string } | undefined {
