@@ -111,6 +111,33 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
     front: "6b09cda63249c47ffd02c500-card-front-v2.webp",
     back: "6b09cda63249c47ffd02c500-card-back-v2.webp",
   },
+  // Mombie demo group (approved by Matt 2026-11-29 as the template for
+  // the storewide garment rollout) — same-model pairs, black garments,
+  // front on white/plain, back in a real-life scene.
+  // "Mombie T-Shirt for Women – Cute" — Model WSN: front 20742 (white
+  // studio), back 28046 (park with her dog).
+  "6acd9c80ad07c85ce6083528": {
+    front: "6acd9c80ad07c85ce6083528-card-front.webp",
+    back: "6acd9c80ad07c85ce6083528-card-back.webp",
+  },
+  // "Mombie Crewneck Sweatshirt – Cute" — Model WSN: front 20876
+  // (white), back 18054 (home scene; WSN's only scene type is holiday).
+  "6acd9c843fd1ff046504828f": {
+    front: "6acd9c843fd1ff046504828f-card-front.webp",
+    back: "6acd9c843fd1ff046504828f-card-back.webp",
+  },
+  // "Mombie T-Shirt for Women – Gothic" — Model WBX: front a19912
+  // (true white), back 20082 (field).
+  "6acd9c992c4af83f31004c35": {
+    front: "6acd9c992c4af83f31004c35-card-front.webp",
+    back: "6acd9c992c4af83f31004c35-card-back.webp",
+  },
+  // "Mombie Crewneck Sweatshirt – Gothic" — Model WKA: front 18141
+  // (white siding wall), back 18138 (textured wall).
+  "6acd9c9d4713d89397013c99": {
+    front: "6acd9c9d4713d89397013c99-card-front.webp",
+    back: "6acd9c9d4713d89397013c99-card-back.webp",
+  },
 };
 
 export function placeitCardFlip(productId: string): { front: string; back?: string; backVideo?: string } | undefined {
