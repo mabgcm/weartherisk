@@ -138,6 +138,25 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
     front: "6acd9c9d4713d89397013c99-card-front.webp",
     back: "6acd9c9d4713d89397013c99-card-back.webp",
   },
+  // Batch 3 — Christmas garments (same-model pairs, black garments).
+  // "Vintage Santa Christmas Sweatshirt" — Model MER: front a17731
+  // (white wall), back 18053 (festive fireplace scene).
+  "6b04c4c6dd767dcca50b0b46": {
+    front: "6b04c4c6dd767dcca50b0b46-card-front.webp",
+    back: "6b04c4c6dd767dcca50b0b46-card-back.webp",
+  },
+  // "Vintage Santa Christmas Hoodie" — Model MER: front 28747
+  // (studio, background whitened), back a17733 (street).
+  "6b04c4c814611034b30e0df9": {
+    front: "6b04c4c814611034b30e0df9-card-front.webp",
+    back: "6b04c4c814611034b30e0df9-card-back.webp",
+  },
+  // "Vintage Sanita Christmas Sweatshirt" — Model WLE: front 21908
+  // (studio, background whitened), back 28643 (urban fence scene).
+  "6b04c66de6806f6d580eb460": {
+    front: "6b04c66de6806f6d580eb460-card-front.webp",
+    back: "6b04c66de6806f6d580eb460-card-back.webp",
+  },
 };
 
 export function placeitCardFlip(productId: string): { front: string; back?: string; backVideo?: string } | undefined {
