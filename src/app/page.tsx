@@ -34,6 +34,13 @@ function homepageCard(product: PrintifyProduct) {
   return flip ? { ...withHat, image: flip.front, flipImage: flip.back ?? null, flipVideo: flip.backVideo ?? null } : withHat;
 }
 
+/** Products with approved flip media lead their homepage rail, so a flip
+ * Matt approved is always visible on the homepage instead of falling
+ * outside the rail's 16-item slice. Stable: other products keep order. */
+function flipFirst(items: PrintifyProduct[]): PrintifyProduct[] {
+  return [...items].sort((a, b) => Number(Boolean(placeitCardFlip(b.id))) - Number(Boolean(placeitCardFlip(a.id))));
+}
+
 /** Deterministic weekly pick so the "phrase of the week" rotates every Monday. */
 function phraseOfTheWeek(products: PrintifyProduct[]): PrintifyProduct | undefined {
   if (!products.length) return undefined;
@@ -157,7 +164,7 @@ export default async function Home() {
       {collections.length > 0 && (
         <div id="collections">
           {collections.map(({ collection, products: items }) => (
-            <CollectionRail key={collection.slug} collection={collection} products={items.slice(0, 16).map(homepageCard)} />
+            <CollectionRail key={collection.slug} collection={collection} products={flipFirst(items).slice(0, 16).map(homepageCard)} />
           ))}
         </div>
       )}
@@ -165,7 +172,7 @@ export default async function Home() {
       {giftCollections.length > 0 && (
         <div id="gifts">
           {giftCollections.map(({ collection, products: items }) => (
-            <CollectionRail key={collection.slug} collection={collection} products={items.slice(0, 16).map(homepageCard)} />
+            <CollectionRail key={collection.slug} collection={collection} products={flipFirst(items).slice(0, 16).map(homepageCard)} />
           ))}
         </div>
       )}
