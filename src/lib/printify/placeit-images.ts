@@ -90,22 +90,26 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
     front: "6b04c88ed13463e4e0048aec-card-front-v2.webp",
     back: "6b04c88ed13463e4e0048aec-card-back-v2.webp",
   },
-  // "10 Rules for Dating My Daughter" tee — front m50067, back 32841
-  // (rusty wall). Tall text design at ~65% scale so every rule reads.
+  // Dad trio re-paired to SAME-MODEL couples (v2) and approved by Matt
+  // 2026-11-29 — front is the model on a plain background, back is the
+  // same model in a real-life scene; tall text designs at ~68% scale.
+  // "10 Rules for Dating My Daughter" tee — Model MJG (bearded tattooed
+  // dad): front 32831 (at home, plain wall), back 32841 (rusty wall).
   "6b09d618d883035a53094844": {
-    front: "6b09d618d883035a53094844-card-front.webp",
-    back: "6b09d618d883035a53094844-card-back.webp",
+    front: "6b09d618d883035a53094844-card-front-v2.webp",
+    back: "6b09d618d883035a53094844-card-back-v2.webp",
   },
-  // "Crazy Daughter" tee — front m50062, back 16902a (street crossing),
-  // both at ~68% scale so the full text fits.
+  // "Crazy Daughter" tee — Model MCH (~50): front 28432 (plain grey),
+  // back a15931 (sunlit street).
   "6b098d354b818ea3e20f5f9e": {
-    front: "6b098d354b818ea3e20f5f9e-card-front.webp",
-    back: "6b098d354b818ea3e20f5f9e-card-back.webp",
+    front: "6b098d354b818ea3e20f5f9e-card-front-v2.webp",
+    back: "6b098d354b818ea3e20f5f9e-card-back-v2.webp",
   },
-  // "To My Dear Son-in-Law" tee — front m50067, back m11214 (80s neon).
+  // "To My Dear Son-in-Law" tee — Model MCP (bald dad): front 20789
+  // (plain white), back 20776 (striped wall).
   "6b09cda63249c47ffd02c500": {
-    front: "6b09cda63249c47ffd02c500-card-front.webp",
-    back: "6b09cda63249c47ffd02c500-card-back.webp",
+    front: "6b09cda63249c47ffd02c500-card-front-v2.webp",
+    back: "6b09cda63249c47ffd02c500-card-back-v2.webp",
   },
 };
 
