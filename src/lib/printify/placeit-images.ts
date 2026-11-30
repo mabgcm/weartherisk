@@ -195,7 +195,7 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
     back: "6b0d22197175b418ec06e5d7-card-back.webp",
   },
   "6b0d221a7175b418ec06e5d9": {
-    front: "6b0d221a7175b418ec06e5d9-card-front.webp",
+    front: "6b0d221a7175b418ec06e5d9-card-front-v2.webp",
     back: "6b0d221a7175b418ec06e5d9-card-back.webp",
   },
   // Batch 7 — gamer/entrepreneur (2026-11-30), unique models.
