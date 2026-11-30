@@ -57,7 +57,9 @@ export const THEME_COLLECTIONS: readonly ThemeCollection[] = [
     tagline: "Dad jokes, worn loud.",
     blurb: "Funny dad humor on tees, long sleeves and sweatshirts — beautiful daughters, zero cures and getting lucky at his age. The gift he will actually wear.",
     keywords: ["dad stuff"],
-    excludeKeywords: NON_APPAREL_KEYWORDS,
+    // Owner rule (2026-11-29): Dad Stuff is for dads — women's versions of
+    // the dad designs stay in the store but never in this collection.
+    excludeKeywords: [...NON_APPAREL_KEYWORDS, "women"],
     color: "#3d5a80",
   },
   {
