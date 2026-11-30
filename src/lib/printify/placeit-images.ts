@@ -222,6 +222,47 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
     front: "6b0bac0717a1077c7c028417-card-front.webp",
     back: "6b0bac0717a1077c7c028417-card-back.webp",
   },
+  // Batch 6 — entrepreneur/general, produced 2026-11-29 under the strict
+  // pure-white front rule (transparent templates; studio shading flattened
+  // locally so the front background is fully white). Same model per pair.
+  // "Ghosted by Investors" hoodie — Model MLQ: front 30542 studio,
+  // back 42545 city outline scene, black hoodie.
+  "6acd9ca34713d89397013c9e": {
+    front: "6acd9ca34713d89397013c9e-card-front.webp",
+    back: "6acd9ca34713d89397013c9e-card-back.webp",
+  },
+  // "Ghosted by Investors" sweatshirt — Model MEBH: front 40565-r-el2
+  // studio, back 39839-r-el2 restaurant scene, black sweatshirt.
+  "6acd9ca84713d89397013ca0": {
+    front: "6acd9ca84713d89397013ca0-card-front.webp",
+    back: "6acd9ca84713d89397013ca0-card-back.webp",
+  },
+  // "Startup Vocabulary Chart" sweatshirt — Model MEBH: front
+  // 40565-r-el2, back 39839-r-el2, LIGHT sport-grey sweatshirt (the chart
+  // art is dark; black would hide it). Design at 85% front / 70% back so
+  // all five bars stay inside the chest.
+  "6acd9ca54713d89397013c9f": {
+    front: "6acd9ca54713d89397013c9f-card-front.webp",
+    back: "6acd9ca54713d89397013c9f-card-back.webp",
+  },
+  // "The Walking Debt" hoodie — Model MLQ: front 30542 studio,
+  // back 42545 city outline scene, black hoodie.
+  "6acda58ca5512e09e90a4036": {
+    front: "6acda58ca5512e09e90a4036-card-front.webp",
+    back: "6acda58ca5512e09e90a4036-card-back.webp",
+  },
+  // "The Walking Debt" sweatshirt — Model MEBH: front 40565-r-el2
+  // studio, back 39839-r-el2 restaurant scene, black sweatshirt.
+  "6acda58ca5512e09e90a4037": {
+    front: "6acda58ca5512e09e90a4037-card-front.webp",
+    back: "6acda58ca5512e09e90a4037-card-back.webp",
+  },
+  // "Good Coffee Zero Self Control" women's sweatshirt — Model WRADG:
+  // front m39573 studio, back m39627 old-building scene, black sweatshirt.
+  "6acda592a5512e09e90a403a": {
+    front: "6acda592a5512e09e90a403a-card-front.webp",
+    back: "6acda592a5512e09e90a403a-card-back.webp",
+  },
 };
 
 export function placeitCardFlip(productId: string): { front: string; back?: string; backVideo?: string } | undefined {
