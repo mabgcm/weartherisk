@@ -32,6 +32,20 @@ export const PLACEIT_MAIN_IMAGES: Record<string, string> = {
   // tattooed middle-aged dad on a plain white background (Placeit template
   // a16978, design at 90%). Approved by Matt 2026-11-27.
   "6b09d618d883035a53094844": "6b09d618d883035a53094844-main.webp",
+
+  // White-colourway card fix (Matt's rule, 2026-11-29): garment-only cards
+  // must not show the white colourway. These are the products' own Printify
+  // mockups re-hosted in a non-white colourway (2026-11-30).
+  "6acd9c482c4af83f31004c34": "6acd9c482c4af83f31004c34-main.webp",
+  "6acda5f8a1d50970330cfaa8": "6acda5f8a1d50970330cfaa8-main.webp",
+  "6acda5faa1d50970330cfaa9": "6acda5faa1d50970330cfaa9-main.webp",
+  "6acda5fea1d50970330cfaad": "6acda5fea1d50970330cfaad-main.webp",
+  "6acda6005ad52517170bcd9f": "6acda6005ad52517170bcd9f-main.webp",
+  "6b049f1a18360f38340d3cf9": "6b049f1a18360f38340d3cf9-main.webp",
+  "6b04a3efed3afb171d089736": "6b04a3efed3afb171d089736-main.webp",
+  "6b04b0c93f8c94f4f8080536": "6b04b0c93f8c94f4f8080536-main.webp",
+  "6b04b1b77db24665390ae517": "6b04b1b77db24665390ae517-main.webp",
+  "6b04b1bb20f8128ca40b47e2": "6b04b1bb20f8128ca40b47e2-main.webp",
 };
 
 /**
@@ -75,14 +89,14 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
   // grey wall), back m54212 (night street), black tee.
   "6b04c88be6806f6d580eb64d": {
     front: "6b04c88be6806f6d580eb64d-card-front-v3.webp",
-    back: "6b04c88be6806f6d580eb64d-card-back-v3.webp",
+    back: "6b04c88be6806f6d580eb64d-card-back-v4.webp",
   },
   // "Vintage Sanita" women's tee — front m54180 (window), back m54212
   // (night street), black tee. (The a12858 video's model has no plain
   // still on Placeit, so the video was dropped for the same-model rule.)
   "6b04c66adda1530587047287": {
     front: "6b04c66adda1530587047287-card-front-v3.webp",
-    back: "6b04c66adda1530587047287-card-back-v3.webp",
+    back: "6b04c66adda1530587047287-card-back-v4.webp",
   },
   // "Santa Knows" women's sweatshirt — front m54177 (window), back
   // m54204 (night street), black sweatshirt.
@@ -97,7 +111,7 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
   // dad): front 32831 (at home, plain wall), back 32841 (rusty wall).
   "6b09d618d883035a53094844": {
     front: "6b09d618d883035a53094844-card-front-v3.webp",
-    back: "6b09d618d883035a53094844-card-back-v3.webp",
+    back: "6b09d618d883035a53094844-card-back-v4.webp",
   },
   // "Crazy Daughter" tee — Model MCH (~50): front 28432 (plain grey),
   // back a15931 (sunlit street).
@@ -105,11 +119,118 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
     front: "6b098d354b818ea3e20f5f9e-card-front-fit.webp",
     back: "6b098d354b818ea3e20f5f9e-card-back-v2.webp",
   },
+  // Dad Stuff long-sleeve + sweatshirt flips (2026-11-30): one unique
+  // dad-aged model per product; Placeit has almost no 40-55 long-sleeve /
+  // sweatshirt models with scene backs, so some backs are different-pose
+  // studio shots on non-white backgrounds (noted to Matt).
+  "6b098678256ae01d6d0db8a1": {
+    front: "6b098678256ae01d6d0db8a1-card-front.webp",
+    back: "6b098678256ae01d6d0db8a1-card-back.webp",
+  },
+  "6b09d622813e0507e507f4ab": {
+    front: "6b09d622813e0507e507f4ab-card-front.webp",
+    back: "6b09d622813e0507e507f4ab-card-back.webp",
+  },
+  "6b09d62ad883035a53094864": {
+    front: "6b09d62ad883035a53094864-card-front.webp",
+    back: "6b09d62ad883035a53094864-card-back.webp",
+  },
+  "6b098d53c24c4bf1c40a4667": {
+    front: "6b098d53c24c4bf1c40a4667-card-front.webp",
+    back: "6b098d53c24c4bf1c40a4667-card-back.webp",
+  },
+  "6b09cdb74759a6427f0bfe0c": {
+    front: "6b09cdb74759a6427f0bfe0c-card-front.webp",
+    back: "6b09cdb74759a6427f0bfe0c-card-back.webp",
+  },
+  "6b098d5bf65d1cbe8804929a": {
+    front: "6b098d5bf65d1cbe8804929a-card-front.webp",
+    back: "6b098d5bf65d1cbe8804929a-card-back.webp",
+  },
+  // Women's tee-expansion flips (2026-11-30): unique model per product.
+  "6b0bab2e03aa4f85b6070447": {
+    front: "6b0bab2e03aa4f85b6070447-card-front.webp",
+    back: "6b0bab2e03aa4f85b6070447-card-back.webp",
+  },
+  "6b0bab382656757ac509b922": {
+    front: "6b0bab382656757ac509b922-card-front.webp",
+    back: "6b0bab382656757ac509b922-card-back.webp",
+  },
+  "6b0bab5a2808f4b79f09afb9": {
+    front: "6b0bab5a2808f4b79f09afb9-card-front.webp",
+    back: "6b0bab5a2808f4b79f09afb9-card-back.webp",
+  },
+  "6b0bac0356b51a35830864bb": {
+    front: "6b0bac0356b51a35830864bb-card-front.webp",
+    back: "6b0bac0356b51a35830864bb-card-back.webp",
+  },
+  "6b0bac832808f4b79f09b1f4": {
+    front: "6b0bac832808f4b79f09b1f4-card-front.webp",
+    back: "6b0bac832808f4b79f09b1f4-card-back.webp",
+  },
+  "6b0bac6a68c0159c040abd40": {
+    front: "6b0bac6a68c0159c040abd40-card-front.webp",
+    back: "6b0bac6a68c0159c040abd40-card-back.webp",
+  },
+  "6b0bab2ce8363f9cf5030ba5": {
+    front: "6b0bab2ce8363f9cf5030ba5-card-front.webp",
+    back: "6b0bab2ce8363f9cf5030ba5-card-back.webp",
+  },
+  "6b0bac0503aa4f85b607063e": {
+    front: "6b0bac0503aa4f85b607063e-card-front.webp",
+    back: "6b0bac0503aa4f85b607063e-card-back.webp",
+  },
+  // Christmas long sleeves (created 2026-11-30) — unique models.
+  "6b0d2207f6552889e0092492": {
+    front: "6b0d2207f6552889e0092492-card-front.webp",
+    back: "6b0d2207f6552889e0092492-card-back.webp",
+  },
+  "6b0d22197175b418ec06e5d7": {
+    front: "6b0d22197175b418ec06e5d7-card-front.webp",
+    back: "6b0d22197175b418ec06e5d7-card-back.webp",
+  },
+  "6b0d221a7175b418ec06e5d9": {
+    front: "6b0d221a7175b418ec06e5d9-card-front.webp",
+    back: "6b0d221a7175b418ec06e5d9-card-back.webp",
+  },
+  // Batch 7 — gamer/entrepreneur (2026-11-30), unique models.
+  "6acd9ca04713d89397013c9c": {
+    front: "6acd9ca04713d89397013c9c-card-front.webp",
+    back: "6acd9ca04713d89397013c9c-card-back.webp",
+  },
+  "6acd9ca14713d89397013c9d": {
+    front: "6acd9ca14713d89397013c9d-card-front.webp",
+    back: "6acd9ca14713d89397013c9d-card-back.webp",
+  },
+  "6ad4e7ef1d50fd443b02d131": {
+    front: "6ad4e7ef1d50fd443b02d131-card-front.webp",
+    back: "6ad4e7ef1d50fd443b02d131-card-back.webp",
+  },
+  "6ad62f6780ad32070308d274": {
+    front: "6ad62f6780ad32070308d274-card-front.webp",
+    back: "6ad62f6780ad32070308d274-card-back.webp",
+  },
+  "6ad633773c2fe90c6102b7e4": {
+    front: "6ad633773c2fe90c6102b7e4-card-front.webp",
+    back: "6ad633773c2fe90c6102b7e4-card-back.webp",
+  },
+  "6acda590a5512e09e90a4039": {
+    front: "6acda590a5512e09e90a4039-card-front.webp",
+    back: "6acda590a5512e09e90a4039-card-back.webp",
+  },
+  "6acda58ea5512e09e90a4038": {
+    front: "6acda58ea5512e09e90a4038-card-front.webp",
+    back: "6acda58ea5512e09e90a4038-card-back.webp",
+  },
+  "6acda594a5512e09e90a403b": {
+    front: "6acda594a5512e09e90a403b-card-front.webp",
+    back: "6acda594a5512e09e90a403b-card-back.webp",
+  },
   // "To My Dear Son-in-Law" tee — Model MCP (bald dad): front 20789
   // (plain white), back 20776 (striped wall).
   "6b09cda63249c47ffd02c500": {
     front: "6b09cda63249c47ffd02c500-card-front-v3.webp",
-    back: "6b09cda63249c47ffd02c500-card-back-v2.webp",
+    back: "6b09cda63249c47ffd02c500-card-back-v3.webp",
   },
   // Mombie demo group (approved by Matt 2026-11-29 as the template for
   // the storewide garment rollout) — same-model pairs, black garments,
@@ -135,15 +256,15 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
   // "Mombie Crewneck Sweatshirt – Gothic" — Model WKA: front 18141
   // (white siding wall), back 18138 (textured wall).
   "6acd9c9d4713d89397013c99": {
-    front: "6acd9c9d4713d89397013c99-card-front.webp",
-    back: "6acd9c9d4713d89397013c99-card-back.webp",
+    front: "6acd9c9d4713d89397013c99-card-front-v2.webp",
+    back: "6acd9c9d4713d89397013c99-card-back-v2.webp",
   },
   // Batch 3 — Christmas garments (same-model pairs, black garments).
   // "Vintage Santa Christmas Sweatshirt" — Model MER: front a17731
   // (white wall), back 18053 (festive fireplace scene).
   "6b04c4c6dd767dcca50b0b46": {
-    front: "6b04c4c6dd767dcca50b0b46-card-front.webp",
-    back: "6b04c4c6dd767dcca50b0b46-card-back.webp",
+    front: "6b04c4c6dd767dcca50b0b46-card-front-v3.webp",
+    back: "6b04c4c6dd767dcca50b0b46-card-back-v3.webp",
   },
   // "Vintage Santa Christmas Hoodie" — Model MER: front 28747
   // (studio, background whitened), back a17733 (street).
@@ -166,14 +287,14 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
   // "Vintage Sanita Christmas Hoodie" — Model WLS: front 24294
   // (studio), back 24311 (fire-station parking lot).
   "6b04c66f0a62aa83c9101231": {
-    front: "6b04c66f0a62aa83c9101231-card-front.webp",
-    back: "6b04c66f0a62aa83c9101231-card-back.webp",
+    front: "6b04c66f0a62aa83c9101231-card-front-v2.webp",
+    back: "6b04c66f0a62aa83c9101231-card-back-v2.webp",
   },
   // "Santa Knows You've Been A Bitch Hoodie" — Model WLS: front 24294
   // (studio), back 24311 (fire-station parking lot).
   "6b04c89032ab283d4e0316e3": {
-    front: "6b04c89032ab283d4e0316e3-card-front.webp",
-    back: "6b04c89032ab283d4e0316e3-card-back.webp",
+    front: "6b04c89032ab283d4e0316e3-card-front-v3.webp",
+    back: "6b04c89032ab283d4e0316e3-card-back-v3.webp",
   },
   // Batch 4 — Santa Knows women's tee versions (same-model pairs, black).
   // Women's Softstyle Tee — Model WBX: front a19912 transparent (true
