@@ -87,8 +87,8 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
   // "Santa Knows" women's sweatshirt — front m54177 (window), back
   // m54204 (night street), black sweatshirt.
   "6b04c88ed13463e4e0048aec": {
-    front: "6b04c88ed13463e4e0048aec-card-front-v2.webp",
-    back: "6b04c88ed13463e4e0048aec-card-back-v2.webp",
+    front: "6b04c88ed13463e4e0048aec-card-front-v4.webp",
+    back: "6b04c88ed13463e4e0048aec-card-back-v4.webp",
   },
   // Dad trio re-paired to SAME-MODEL couples (v2) and approved by Matt
   // 2026-11-29 — front is the model on a plain background, back is the
