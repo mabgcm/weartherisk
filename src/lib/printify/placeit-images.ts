@@ -19,6 +19,11 @@
 export const PLACEIT_BLOB_BASE = "https://8ldzqw5nhl4tvlis.public.blob.vercel-storage.com/placeit";
 
 export const PLACEIT_MAIN_IMAGES: Record<string, string> = {
+  // "To My Dear Son-in-Law" LONG SLEEVE — mature bearded model front (Placeit
+  // MJM template m13941, flat-fielded to pure white, fit-cropped). No second
+  // front-facing template of this model exists, so no flip pair; model front
+  // only. Added 2026-11-30 on Matt's screenshot fix order.
+  "6b09cdaf4759a6427f0bfe03": "6b09cdaf4759a6427f0bfe03-main.webp",
   // "You Can't Scare Me I Have a Crazy Daughter" tee — black shirt, white
   // print, dad model on a plain white background (Placeit template a15928;
   // the street-background a15931 version was replaced on Matt's order —
@@ -363,7 +368,7 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
   // art is dark; black would hide it). Design at 85% front / 70% back so
   // all five bars stay inside the chest.
   "6acd9ca54713d89397013c9f": {
-    front: "6acd9ca54713d89397013c9f-card-front-v3.webp",
+    front: "6acd9ca54713d89397013c9f-card-front-v4.webp",
     back: "6acd9ca54713d89397013c9f-card-back-v3.webp",
   },
   // "The Walking Debt" hoodie — Model MLQ: front 30542 studio,
@@ -372,10 +377,16 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
     front: "6acda58ca5512e09e90a4036-card-front-v3.webp",
     back: "6acda58ca5512e09e90a4036-card-back-v3.webp",
   },
+  // Pre Seed LS — model MWE pair (front 4789-el1 whitened+fit; back 4742-el1
+  // pink studio, different pose; no scene template exists for this model).
+  "6acda58a4713d89397013cc1": {
+    front: "6acda58a4713d89397013cc1-card-front.webp",
+    back: "6acda58a4713d89397013cc1-card-back.webp",
+  },
   // "The Walking Debt" sweatshirt — Model MEBH: front 40565-r-el2
   // studio, back 39839-r-el2 restaurant scene, black sweatshirt.
   "6acda58ca5512e09e90a4037": {
-    front: "6acda58ca5512e09e90a4037-card-front-v3.webp",
+    front: "6acda58ca5512e09e90a4037-card-front-v4.webp",
     back: "6acda58ca5512e09e90a4037-card-back-v3.webp",
   },
   // "Good Coffee Zero Self Control" women's sweatshirt — Model WRADG:
