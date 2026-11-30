@@ -175,6 +175,53 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
     front: "6b04c89032ab283d4e0316e3-card-front.webp",
     back: "6b04c89032ab283d4e0316e3-card-back.webp",
   },
+  // Batch 4 — Santa Knows women's tee versions (same-model pairs, black).
+  // Women's Softstyle Tee — Model WBX: front a19912 transparent (true
+  // white), back a20508 (office with laptop).
+  "6b0baacb2656757ac509b84b": {
+    front: "6b0baacb2656757ac509b84b-card-front-v2.webp",
+    back: "6b0baacb2656757ac509b84b-card-back.webp",
+  },
+  // Women's Midweight Cotton Tee — Model WBW: front a21408 (concrete
+  // wall), back 21412 (restaurant patio).
+  "6b0bab2068c0159c040abad5": {
+    front: "6b0bab2068c0159c040abad5-card-front.webp",
+    back: "6b0bab2068c0159c040abad5-card-back.webp",
+  },
+  // Women's Cropped Tee (Lane Seven) — Model WMA1: front 32777 (true
+  // white), back 32776 (café). Same pose, only the background differs.
+  "6b0bab2a03aa4f85b607043c": {
+    front: "6b0bab2a03aa4f85b607043c-card-front.webp",
+    back: "6b0bab2a03aa4f85b607043c-card-back.webp",
+  },
+  // Women's Favorite Tee — Model WETE: front 44312-r-el2 transparent
+  // (true white, tee under an open cardigan), back 44312-r-el2 (park).
+  "6b0bab5803aa4f85b60704ad": {
+    front: "6b0bab5803aa4f85b60704ad-card-front.webp",
+    back: "6b0bab5803aa4f85b60704ad-card-back.webp",
+  },
+  // Women's Micro Rib Baby Tee — Model WSR: front 24657 transparent
+  // (flattened to white; no true baby-tee template exists on Placeit,
+  // closest is this regular women's tee), back 24656 (underpass).
+  "6b0bab2403aa4f85b6070430": {
+    front: "6b0bab2403aa4f85b6070430-card-front.webp",
+    back: "6b0bab2403aa4f85b6070430-card-back.webp",
+  },
+  // Women's Garment-Dyed Muscle Tee — Model WLR: front a10120
+  // transparent tank (flattened to white), back 9044f (street). Both
+  // sides sleeveless racerback — closest cut to a muscle tee.
+  "6b0bab2803aa4f85b6070438": {
+    front: "6b0bab2803aa4f85b6070438-card-front.webp",
+    back: "6b0bab2803aa4f85b6070438-card-back.webp",
+  },
+  // Women's Crop Tee (AS Colour) — Model WMA1: front 32777 transparent
+  // (true white), back 32777 scene version (standing café terrace).
+  // The front template is the same one the Lane Seven crop uses —
+  // WMA1 has only one white crop front; the pair combination differs.
+  "6b0bac0717a1077c7c028417": {
+    front: "6b0bac0717a1077c7c028417-card-front.webp",
+    back: "6b0bac0717a1077c7c028417-card-back.webp",
+  },
 };
 
 export function placeitCardFlip(productId: string): { front: string; back?: string; backVideo?: string } | undefined {
