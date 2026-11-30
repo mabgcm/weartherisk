@@ -47,6 +47,12 @@ export const PLACEIT_MAIN_IMAGES: Record<string, string> = {
   // the hoodie was Matt's explicit choice 2026-11-30 (no dad-aged hoodie
   // model with a plain background exists on Placeit).
   "6b0e02845271e393210e059a": "6b0e02845271e393210e059a-main.webp",
+  // "Not My Daughter" sweatshirt — black crewneck, young studio model
+  // (Placeit MBIF) on a pure white background (template 40049). Young
+  // studio models for the long sleeve + sweatshirt were Matt's explicit
+  // choice 2026-11-30 (no dad-aged model has a white + scene pair for
+  // these garments).
+  "6b0e027b9146a521ce09de2d": "6b0e027b9146a521ce09de2d-main.webp",
 
   // White-colourway card fix (Matt's rule, 2026-11-29): garment-only cards
   // must not show the white colourway. These are the products' own Printify
@@ -174,6 +180,12 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
   "6b0e02845271e393210e059a": {
     front: "6b0e02845271e393210e059a-card-front.webp",
     back: "6b0e02845271e393210e059a-card-back.webp",
+  },
+  // "Not My Daughter" sweatshirt flip: MBIF front 40049 (white studio),
+  // back 45917 (light-green studio close-up).
+  "6b0e027b9146a521ce09de2d": {
+    front: "6b0e027b9146a521ce09de2d-card-front.webp",
+    back: "6b0e027b9146a521ce09de2d-card-back.webp",
   },
   // Women's tee-expansion flips (2026-11-30): unique model per product.
   "6b0bab2e03aa4f85b6070447": {
