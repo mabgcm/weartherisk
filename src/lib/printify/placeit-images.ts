@@ -74,15 +74,15 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
   // "Santa Knows You've Been a Bitch" women's tee — front m54181 (plain
   // grey wall), back m54212 (night street), black tee.
   "6b04c88be6806f6d580eb64d": {
-    front: "6b04c88be6806f6d580eb64d-card-front-v2.webp",
-    back: "6b04c88be6806f6d580eb64d-card-back-v2.webp",
+    front: "6b04c88be6806f6d580eb64d-card-front-v3.webp",
+    back: "6b04c88be6806f6d580eb64d-card-back-v3.webp",
   },
   // "Vintage Sanita" women's tee — front m54180 (window), back m54212
   // (night street), black tee. (The a12858 video's model has no plain
   // still on Placeit, so the video was dropped for the same-model rule.)
   "6b04c66adda1530587047287": {
-    front: "6b04c66adda1530587047287-card-front-v2.webp",
-    back: "6b04c66adda1530587047287-card-back-v2.webp",
+    front: "6b04c66adda1530587047287-card-front-v3.webp",
+    back: "6b04c66adda1530587047287-card-back-v3.webp",
   },
   // "Santa Knows" women's sweatshirt — front m54177 (window), back
   // m54204 (night street), black sweatshirt.
@@ -96,8 +96,8 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
   // "10 Rules for Dating My Daughter" tee — Model MJG (bearded tattooed
   // dad): front 32831 (at home, plain wall), back 32841 (rusty wall).
   "6b09d618d883035a53094844": {
-    front: "6b09d618d883035a53094844-card-front-v2.webp",
-    back: "6b09d618d883035a53094844-card-back-v2.webp",
+    front: "6b09d618d883035a53094844-card-front-v3.webp",
+    back: "6b09d618d883035a53094844-card-back-v3.webp",
   },
   // "Crazy Daughter" tee — Model MCH (~50): front 28432 (plain grey),
   // back a15931 (sunlit street).
@@ -108,7 +108,7 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
   // "To My Dear Son-in-Law" tee — Model MCP (bald dad): front 20789
   // (plain white), back 20776 (striped wall).
   "6b09cda63249c47ffd02c500": {
-    front: "6b09cda63249c47ffd02c500-card-front-v2.webp",
+    front: "6b09cda63249c47ffd02c500-card-front-v3.webp",
     back: "6b09cda63249c47ffd02c500-card-back-v2.webp",
   },
   // Mombie demo group (approved by Matt 2026-11-29 as the template for
@@ -185,8 +185,8 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
   // Women's Midweight Cotton Tee — Model WBW: front a21408 (concrete
   // wall), back 21412 (restaurant patio).
   "6b0bab2068c0159c040abad5": {
-    front: "6b0bab2068c0159c040abad5-card-front.webp",
-    back: "6b0bab2068c0159c040abad5-card-back.webp",
+    front: "6b0bab2068c0159c040abad5-card-front-v3.webp",
+    back: "6b0bab2068c0159c040abad5-card-back-v3.webp",
   },
   // Women's Cropped Tee (Lane Seven) — Model WMA1: front 32777 (true
   // white), back 32776 (café). Same pose, only the background differs.
