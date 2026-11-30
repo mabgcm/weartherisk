@@ -102,7 +102,7 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
   // "Crazy Daughter" tee — Model MCH (~50): front 28432 (plain grey),
   // back a15931 (sunlit street).
   "6b098d354b818ea3e20f5f9e": {
-    front: "6b098d354b818ea3e20f5f9e-card-front-v2.webp",
+    front: "6b098d354b818ea3e20f5f9e-card-front-fit.webp",
     back: "6b098d354b818ea3e20f5f9e-card-back-v2.webp",
   },
   // "To My Dear Son-in-Law" tee — Model MCP (bald dad): front 20789
@@ -129,7 +129,7 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
   // "Mombie T-Shirt for Women – Gothic" — Model WBX: front a19912
   // (true white), back 20082 (field).
   "6acd9c992c4af83f31004c35": {
-    front: "6acd9c992c4af83f31004c35-card-front.webp",
+    front: "6acd9c992c4af83f31004c35-card-front-fit.webp",
     back: "6acd9c992c4af83f31004c35-card-back.webp",
   },
   // "Mombie Crewneck Sweatshirt – Gothic" — Model WKA: front 18141
@@ -148,7 +148,7 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
   // "Vintage Santa Christmas Hoodie" — Model MER: front 28747
   // (studio, background whitened), back a17733 (street).
   "6b04c4c814611034b30e0df9": {
-    front: "6b04c4c814611034b30e0df9-card-front.webp",
+    front: "6b04c4c814611034b30e0df9-card-front-fit.webp",
     back: "6b04c4c814611034b30e0df9-card-back.webp",
   },
   // "Vintage Sanita Christmas Sweatshirt" — Model WLE: front 21908
@@ -179,7 +179,7 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
   // Women's Softstyle Tee — Model WBX: front a19912 transparent (true
   // white), back a20508 (office with laptop).
   "6b0baacb2656757ac509b84b": {
-    front: "6b0baacb2656757ac509b84b-card-front-v2.webp",
+    front: "6b0baacb2656757ac509b84b-card-front-fit.webp",
     back: "6b0baacb2656757ac509b84b-card-back.webp",
   },
   // Women's Midweight Cotton Tee — Model WBW: front a21408 (concrete
@@ -191,27 +191,27 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
   // Women's Cropped Tee (Lane Seven) — Model WMA1: front 32777 (true
   // white), back 32776 (café). Same pose, only the background differs.
   "6b0bab2a03aa4f85b607043c": {
-    front: "6b0bab2a03aa4f85b607043c-card-front.webp",
+    front: "6b0bab2a03aa4f85b607043c-card-front-fit.webp",
     back: "6b0bab2a03aa4f85b607043c-card-back.webp",
   },
   // Women's Favorite Tee — Model WETE: front 44312-r-el2 transparent
   // (true white, tee under an open cardigan), back 44312-r-el2 (park).
   "6b0bab5803aa4f85b60704ad": {
-    front: "6b0bab5803aa4f85b60704ad-card-front.webp",
+    front: "6b0bab5803aa4f85b60704ad-card-front-fit.webp",
     back: "6b0bab5803aa4f85b60704ad-card-back.webp",
   },
   // Women's Micro Rib Baby Tee — Model WSR: front 24657 transparent
   // (flattened to white; no true baby-tee template exists on Placeit,
   // closest is this regular women's tee), back 24656 (underpass).
   "6b0bab2403aa4f85b6070430": {
-    front: "6b0bab2403aa4f85b6070430-card-front.webp",
+    front: "6b0bab2403aa4f85b6070430-card-front-fit.webp",
     back: "6b0bab2403aa4f85b6070430-card-back.webp",
   },
   // Women's Garment-Dyed Muscle Tee — Model WLR: front a10120
   // transparent tank (flattened to white), back 9044f (street). Both
   // sides sleeveless racerback — closest cut to a muscle tee.
   "6b0bab2803aa4f85b6070438": {
-    front: "6b0bab2803aa4f85b6070438-card-front.webp",
+    front: "6b0bab2803aa4f85b6070438-card-front-fit.webp",
     back: "6b0bab2803aa4f85b6070438-card-back.webp",
   },
   // Women's Crop Tee (AS Colour) — Model WMA1: front 32777 transparent
@@ -219,7 +219,7 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
   // The front template is the same one the Lane Seven crop uses —
   // WMA1 has only one white crop front; the pair combination differs.
   "6b0bac0717a1077c7c028417": {
-    front: "6b0bac0717a1077c7c028417-card-front.webp",
+    front: "6b0bac0717a1077c7c028417-card-front-fit.webp",
     back: "6b0bac0717a1077c7c028417-card-back.webp",
   },
   // Batch 6 — entrepreneur/general, produced 2026-11-29 under the strict
@@ -228,13 +228,13 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
   // "Ghosted by Investors" hoodie — Model MLQ: front 30542 studio,
   // back 42545 city outline scene, black hoodie.
   "6acd9ca34713d89397013c9e": {
-    front: "6acd9ca34713d89397013c9e-card-front.webp",
+    front: "6acd9ca34713d89397013c9e-card-front-fit.webp",
     back: "6acd9ca34713d89397013c9e-card-back.webp",
   },
   // "Ghosted by Investors" sweatshirt — Model MEBH: front 40565-r-el2
   // studio, back 39839-r-el2 restaurant scene, black sweatshirt.
   "6acd9ca84713d89397013ca0": {
-    front: "6acd9ca84713d89397013ca0-card-front.webp",
+    front: "6acd9ca84713d89397013ca0-card-front-fit.webp",
     back: "6acd9ca84713d89397013ca0-card-back.webp",
   },
   // "Startup Vocabulary Chart" sweatshirt — Model MEBH: front
@@ -242,25 +242,25 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
   // art is dark; black would hide it). Design at 85% front / 70% back so
   // all five bars stay inside the chest.
   "6acd9ca54713d89397013c9f": {
-    front: "6acd9ca54713d89397013c9f-card-front.webp",
+    front: "6acd9ca54713d89397013c9f-card-front-fit.webp",
     back: "6acd9ca54713d89397013c9f-card-back.webp",
   },
   // "The Walking Debt" hoodie — Model MLQ: front 30542 studio,
   // back 42545 city outline scene, black hoodie.
   "6acda58ca5512e09e90a4036": {
-    front: "6acda58ca5512e09e90a4036-card-front.webp",
+    front: "6acda58ca5512e09e90a4036-card-front-fit.webp",
     back: "6acda58ca5512e09e90a4036-card-back.webp",
   },
   // "The Walking Debt" sweatshirt — Model MEBH: front 40565-r-el2
   // studio, back 39839-r-el2 restaurant scene, black sweatshirt.
   "6acda58ca5512e09e90a4037": {
-    front: "6acda58ca5512e09e90a4037-card-front.webp",
+    front: "6acda58ca5512e09e90a4037-card-front-fit.webp",
     back: "6acda58ca5512e09e90a4037-card-back.webp",
   },
   // "Good Coffee Zero Self Control" women's sweatshirt — Model WRADG:
   // front m39573 studio, back m39627 old-building scene, black sweatshirt.
   "6acda592a5512e09e90a403a": {
-    front: "6acda592a5512e09e90a403a-card-front.webp",
+    front: "6acda592a5512e09e90a403a-card-front-fit.webp",
     back: "6acda592a5512e09e90a403a-card-back.webp",
   },
 };
