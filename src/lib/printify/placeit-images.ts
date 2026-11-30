@@ -242,20 +242,20 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
   // art is dark; black would hide it). Design at 85% front / 70% back so
   // all five bars stay inside the chest.
   "6acd9ca54713d89397013c9f": {
-    front: "6acd9ca54713d89397013c9f-card-front-fit.webp",
-    back: "6acd9ca54713d89397013c9f-card-back.webp",
+    front: "6acd9ca54713d89397013c9f-card-front-v3.webp",
+    back: "6acd9ca54713d89397013c9f-card-back-v3.webp",
   },
   // "The Walking Debt" hoodie — Model MLQ: front 30542 studio,
   // back 42545 city outline scene, black hoodie.
   "6acda58ca5512e09e90a4036": {
-    front: "6acda58ca5512e09e90a4036-card-front-fit.webp",
-    back: "6acda58ca5512e09e90a4036-card-back.webp",
+    front: "6acda58ca5512e09e90a4036-card-front-v3.webp",
+    back: "6acda58ca5512e09e90a4036-card-back-v3.webp",
   },
   // "The Walking Debt" sweatshirt — Model MEBH: front 40565-r-el2
   // studio, back 39839-r-el2 restaurant scene, black sweatshirt.
   "6acda58ca5512e09e90a4037": {
-    front: "6acda58ca5512e09e90a4037-card-front-fit.webp",
-    back: "6acda58ca5512e09e90a4037-card-back.webp",
+    front: "6acda58ca5512e09e90a4037-card-front-v3.webp",
+    back: "6acda58ca5512e09e90a4037-card-back-v3.webp",
   },
   // "Good Coffee Zero Self Control" women's sweatshirt — Model WRADG:
   // front m39573 studio, back m39627 old-building scene, black sweatshirt.
