@@ -37,6 +37,16 @@ export const PLACEIT_MAIN_IMAGES: Record<string, string> = {
   // tattooed middle-aged dad on a plain white background (Placeit template
   // a16978, design at 90%). Approved by Matt 2026-11-27.
   "6b09d618d883035a53094844": "6b09d618d883035a53094844-main.webp",
+  // "Not My Daughter" tee — black shirt, full-colour retro print, bald dad
+  // model (Placeit MCP) on a pure white background (template 20782
+  // transparent twin, background set to #ffffff). Design reproduced exactly
+  // from Matt's photo; mockups approved by Matt 2026-11-30.
+  "6b0e02695271e393210e0570": "6b0e02695271e393210e0570-main.webp",
+  // "Not My Daughter" hoodie — black pullover, young model (Placeit MJK2)
+  // on a pure white studio background (template m10778). Young model for
+  // the hoodie was Matt's explicit choice 2026-11-30 (no dad-aged hoodie
+  // model with a plain background exists on Placeit).
+  "6b0e02845271e393210e059a": "6b0e02845271e393210e059a-main.webp",
 
   // White-colourway card fix (Matt's rule, 2026-11-29): garment-only cards
   // must not show the white colourway. These are the products' own Printify
@@ -151,6 +161,19 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
   "6b098d5bf65d1cbe8804929a": {
     front: "6b098d5bf65d1cbe8804929a-card-front.webp",
     back: "6b098d5bf65d1cbe8804929a-card-back.webp",
+  },
+  // "Not My Daughter" flips (2026-11-30): front = same model on pure
+  // white, frame-fitted; back = the same model in the scene shot. Tee:
+  // bald dad MCP, front 20782 (white), back 20774 (white brick wall).
+  // Hoodie: young model MJK2 (Matt's choice), front m10778 (white
+  // studio), back 30322 (plain white wall).
+  "6b0e02695271e393210e0570": {
+    front: "6b0e02695271e393210e0570-card-front.webp",
+    back: "6b0e02695271e393210e0570-card-back.webp",
+  },
+  "6b0e02845271e393210e059a": {
+    front: "6b0e02845271e393210e059a-card-front.webp",
+    back: "6b0e02845271e393210e059a-card-back.webp",
   },
   // Women's tee-expansion flips (2026-11-30): unique model per product.
   "6b0bab2e03aa4f85b6070447": {
