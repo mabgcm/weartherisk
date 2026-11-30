@@ -219,8 +219,8 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
   // The front template is the same one the Lane Seven crop uses —
   // WMA1 has only one white crop front; the pair combination differs.
   "6b0bac0717a1077c7c028417": {
-    front: "6b0bac0717a1077c7c028417-card-front-fit.webp",
-    back: "6b0bac0717a1077c7c028417-card-back.webp",
+    front: "6b0bac0717a1077c7c028417-card-front-v3.webp",
+    back: "6b0bac0717a1077c7c028417-card-back-v3.webp",
   },
   // Batch 6 — entrepreneur/general, produced 2026-11-29 under the strict
   // pure-white front rule (transparent templates; studio shading flattened
