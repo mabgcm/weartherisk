@@ -368,7 +368,7 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
   // art is dark; black would hide it). Design at 85% front / 70% back so
   // all five bars stay inside the chest.
   "6acd9ca54713d89397013c9f": {
-    front: "6acd9ca54713d89397013c9f-card-front-v4.webp",
+    front: "6acd9ca54713d89397013c9f-card-front-v5.webp",
     back: "6acd9ca54713d89397013c9f-card-back-v3.webp",
   },
   // "The Walking Debt" hoodie — Model MLQ: front 30542 studio,

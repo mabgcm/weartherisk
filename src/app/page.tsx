@@ -41,6 +41,66 @@ function flipFirst(items: PrintifyProduct[]): PrintifyProduct[] {
   return [...items].sort((a, b) => Number(Boolean(placeitCardFlip(b.id))) - Number(Boolean(placeitCardFlip(a.id))));
 }
 
+const GAMER_RAIL_SLUGS = new Set(["wow", "league-of-legends"]);
+
+function railGroup(product: PrintifyProduct): string {
+  const t = product.title.toLowerCase();
+  if (t.includes("fanny pack")) return "fanny-pack";
+  if (t.includes("statue")) return "statue";
+  if (t.includes("pendant") || t.includes("necklace")) return "pendant";
+  if (t.includes("phone grip")) return "phone-grip";
+  if (t.includes("phone case")) return "phone-case";
+  if (t.includes("macbook case")) return "macbook-case";
+  if (t.includes("luggage tag")) return "luggage-tag";
+  if (t.includes("business card holder")) return "card-holder";
+  if (t.includes("decal") || t.includes("sticker")) return "sticker";
+  if (t.includes("magnet")) return "magnet";
+  if (t.includes("mug")) return "mug";
+  if (t.includes("tote")) return "bag";
+  if (t.includes("poster") || t.includes("art print")) return "poster";
+  if (/\b(hat|cap|trucker|flexfit|snapback)\b/.test(t)) return "hat";
+  if (t.includes("hoodie")) return "hoodie";
+  if (t.includes("sweatshirt") || t.includes("crewneck")) return "sweatshirt";
+  if (t.includes("long sleeve")) return "long-sleeve";
+  if (t.includes("t-shirt") || /\btee\b/.test(t)) return "tee";
+  if (t.includes("tank")) return "tank";
+  return "other";
+}
+
+const RAIL_GROUP_ORDER = ["hat", "tee", "hoodie", "sweatshirt", "long-sleeve", "tank", "statue", "sticker", "macbook-case", "phone-case", "phone-grip", "pendant", "fanny-pack", "card-holder", "luggage-tag", "poster", "magnet", "mug", "bag", "other"] as const;
+
+/** Gamer rails (owner rule, 2026-11-30): the rail showcases the category's
+ * variety — hats lead, then one product from every product group in turn,
+ * cycling until the rail fills, so visitors see every kind of product
+ * instead of a run of a single type. Flip products keep their lead inside
+ * their own group. */
+function gamerRailOrder(items: PrintifyProduct[]): PrintifyProduct[] {
+  const buckets = new Map<string, PrintifyProduct[]>();
+  for (const item of flipFirst(items)) {
+    const key = railGroup(item);
+    const bucket = buckets.get(key);
+    if (bucket) bucket.push(item);
+    else buckets.set(key, [item]);
+  }
+  const order: PrintifyProduct[] = [];
+  let progressed = true;
+  while (progressed) {
+    progressed = false;
+    for (const key of RAIL_GROUP_ORDER) {
+      const next = buckets.get(key)?.shift();
+      if (next) {
+        order.push(next);
+        progressed = true;
+      }
+    }
+  }
+  return order;
+}
+
+function railOrder(slug: string, items: PrintifyProduct[]): PrintifyProduct[] {
+  return GAMER_RAIL_SLUGS.has(slug) ? gamerRailOrder(items) : flipFirst(items);
+}
+
 /** Deterministic weekly pick so the "phrase of the week" rotates every Monday. */
 function phraseOfTheWeek(products: PrintifyProduct[]): PrintifyProduct | undefined {
   if (!products.length) return undefined;
@@ -164,7 +224,7 @@ export default async function Home() {
       {collections.length > 0 && (
         <div id="collections">
           {collections.map(({ collection, products: items }) => (
-            <CollectionRail key={collection.slug} collection={collection} products={flipFirst(items).slice(0, 16).map(homepageCard)} />
+            <CollectionRail key={collection.slug} collection={collection} products={railOrder(collection.slug, items).slice(0, 16).map(homepageCard)} />
           ))}
         </div>
       )}
@@ -172,7 +232,7 @@ export default async function Home() {
       {giftCollections.length > 0 && (
         <div id="gifts">
           {giftCollections.map(({ collection, products: items }) => (
-            <CollectionRail key={collection.slug} collection={collection} products={flipFirst(items).slice(0, 16).map(homepageCard)} />
+            <CollectionRail key={collection.slug} collection={collection} products={railOrder(collection.slug, items).slice(0, 16).map(homepageCard)} />
           ))}
         </div>
       )}
