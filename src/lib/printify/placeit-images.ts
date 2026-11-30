@@ -117,13 +117,13 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
   // "Mombie T-Shirt for Women – Cute" — Model WSN: front 20742 (white
   // studio), back 28046 (park with her dog).
   "6acd9c80ad07c85ce6083528": {
-    front: "6acd9c80ad07c85ce6083528-card-front.webp",
+    front: "6acd9c80ad07c85ce6083528-card-front-v3.webp",
     back: "6acd9c80ad07c85ce6083528-card-back.webp",
   },
   // "Mombie Crewneck Sweatshirt – Cute" — Model WSN: front 20876
   // (white), back 18054 (home scene; WSN's only scene type is holiday).
   "6acd9c843fd1ff046504828f": {
-    front: "6acd9c843fd1ff046504828f-card-front.webp",
+    front: "6acd9c843fd1ff046504828f-card-front-v3.webp",
     back: "6acd9c843fd1ff046504828f-card-back.webp",
   },
   // "Mombie T-Shirt for Women – Gothic" — Model WBX: front a19912
@@ -154,13 +154,13 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
   // "Vintage Sanita Christmas Sweatshirt" — Model WLE: front 21908
   // (studio, background whitened), back 28643 (urban fence scene).
   "6b04c66de6806f6d580eb460": {
-    front: "6b04c66de6806f6d580eb460-card-front.webp",
+    front: "6b04c66de6806f6d580eb460-card-front-v3.webp",
     back: "6b04c66de6806f6d580eb460-card-back.webp",
   },
   // "Vintage Santa Christmas T-Shirt" — Model MCH: front 28432
   // (studio, background whitened), back a15931 (sunlit street).
   "6b04c4c3dda1530587047094": {
-    front: "6b04c4c3dda1530587047094-card-front.webp",
+    front: "6b04c4c3dda1530587047094-card-front-v3.webp",
     back: "6b04c4c3dda1530587047094-card-back.webp",
   },
   // "Vintage Sanita Christmas Hoodie" — Model WLS: front 24294
