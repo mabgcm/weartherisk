@@ -302,7 +302,6 @@ h1,h2,h3 { text-wrap:balance; }
 .phrase-week { display:grid;background:var(--cream);border-block:1px solid var(--line); }
 .phrase-copy { padding:48px 20px;max-width:640px; }
 .phrase-copy h2 { margin:0 0 18px;font-size:clamp(30px,7vw,52px);line-height:1.1;letter-spacing:-.03em; }
-.phrase-copy h2::before { content:"“";color:var(--coral); }
 .phrase-copy p { color:var(--muted);font-size:14px;line-height:1.7;margin:0 0 28px; }
 .phrase-art { position:relative;display:block;min-height:280px;background:white; }
 .header-search { display:none;align-items:center;border:1px solid var(--line);background:white;height:44px; }
