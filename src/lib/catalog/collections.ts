@@ -224,7 +224,7 @@ export const PRODUCT_COLLECTION_SLUGS = ["hats", "mugs", "bags", "car-magnets"] 
 export const PRODUCT_THEME_SLUGS = ["halloween", "christmas", "entrepreneur", "dad-stuff", "wow", "league-of-legends"] as const;
 
 /** Gift collections shown under the Gifts menu and the homepage gifts section. */
-export const GIFT_COLLECTION_SLUGS = ["christmas-gifts", "gifts-for-wow-gamers", "gifts-for-lol-gamers"] as const;
+export const GIFT_COLLECTION_SLUGS = ["christmas-gifts"] as const;
 
 /**
  * Collections listed on the homepage collections section, in rail order
