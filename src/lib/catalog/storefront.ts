@@ -8,11 +8,17 @@ type StorefrontCatalog = Awaited<ReturnType<typeof buildStorefrontCatalog>>;
 
 const CATALOG_TTL_MS = 30 * 60 * 1000;
 
+// Products kept off every listing surface (homepage, shop, collections,
+// categories, sitemap) that stay purchasable and findable via search only —
+// e.g. Matt's personal iLPostino cap (sold at cost, self-order testing).
+const SEARCH_ONLY_PRODUCT_IDS = new Set(["6b0eeae342f8a43c3d06e0d0"]);
+
 let catalogCache: { value: StorefrontCatalog; expiresAt: number } | null = null;
 let catalogInFlight: Promise<StorefrontCatalog> | null = null;
 
 async function buildStorefrontCatalog() {
-  const products = await getPrintifyProducts();
+  const allProducts = await getPrintifyProducts();
+  const products = allProducts.filter((product) => !SEARCH_ONLY_PRODUCT_IDS.has(product.id));
   const unmatchedBlueprintIds = [...new Set(
     products.filter((product) => !categoryForProduct(product)).map((product) => product.blueprint_id),
   )];
@@ -22,6 +28,14 @@ async function buildStorefrontCatalog() {
 
   return { products, categories: categoriesForProducts(products, blueprints) };
 }
+
+// Full visible product list for the search page only: unlike the storefront
+// catalog above, this includes search-only products so they can be found and
+// bought without ever appearing in a listing.
+export const getSearchProducts = cache(async () => {
+  const products = await getPrintifyProducts();
+  return products;
+});
 
 export const getStorefrontCatalog = cache(async (): Promise<StorefrontCatalog> => {
   if (catalogCache && catalogCache.expiresAt > Date.now()) return catalogCache.value;

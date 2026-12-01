@@ -4,7 +4,7 @@ import { CollectionCard } from "@/components/collection-card";
 import { placeitCardFlip } from "@/lib/printify/placeit-images";
 import type { PrintifyProduct } from "@/lib/printify/client";
 import { newArrivals } from "@/lib/catalog/collections";
-import { getStorefrontCatalog } from "@/lib/catalog/storefront";
+import { getSearchProducts, getStorefrontCatalog } from "@/lib/catalog/storefront";
 import { SITE_NAME } from "@/lib/seo";
 
 interface Props { searchParams: Promise<{ q?: string; sort?: string }> }
@@ -28,6 +28,7 @@ export default async function SearchPage({ searchParams }: Props) {
   const query = await searchParams;
   const q = (query.q ?? "").trim();
   const { products } = await getStorefrontCatalog().catch(() => ({ products: [], categories: [] }));
+  const searchProducts = await getSearchProducts().catch(() => [] as PrintifyProduct[]);
 
   let results: PrintifyProduct[] = [];
   let heading = "Search the store";
@@ -38,7 +39,7 @@ export default async function SearchPage({ searchParams }: Props) {
     subheading = "The freshest designs, latest first.";
   } else if (q) {
     const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
-    results = products.filter((product) => matches(product, terms));
+    results = searchProducts.filter((product) => matches(product, terms));
     heading = `Results for "${q}"`;
     subheading = `${results.length} ${results.length === 1 ? "design" : "designs"} found.`;
   }
