@@ -4,6 +4,8 @@ import type Stripe from "stripe";
 import { adminFirestore, FirebaseAdminConfigurationError, verifyFirebaseToken } from "@/lib/firebase/admin";
 import { getPrintifyProduct } from "@/lib/printify/client";
 import { stripe } from "@/lib/stripe/server";
+import { createTrackToken } from "@/lib/orders/track-token";
+import { absoluteUrl } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -19,8 +21,13 @@ function validItems(value: unknown): value is CheckoutItemInput[] {
 
 export async function POST(request: Request) {
   try {
+    // Sign-in is optional: a Bearer token makes this a signed-in checkout,
+    // no token means guest checkout (Stripe collects the email). A token
+    // that was sent but does not verify is still rejected, never downgraded.
+    const hasAuthHeader = Boolean(request.headers.get("authorization"));
     const user = await verifyFirebaseToken(request);
-    if (!user?.uid || !user.email) return NextResponse.json({ error: "Your session could not be verified. Sign out and sign in again." }, { status: 401 });
+    if (hasAuthHeader && (!user?.uid || !user.email)) return NextResponse.json({ error: "Your session could not be verified. Sign out and sign in again." }, { status: 401 });
+    const isGuest = !user;
 
     const body = await request.json() as { items?: unknown };
     if (!validItems(body.items)) return NextResponse.json({ error: "The checkout details are incomplete or invalid." }, { status: 400 });
@@ -36,9 +43,9 @@ export async function POST(request: Request) {
       return { ...item, title: product.title, variantTitle: variant.title, unitAmount: variant.price, image };
     });
     const subtotal = validatedItems.reduce((sum, item) => sum + item.unitAmount * item.quantity, 0);
-    const shippingAmount = subtotal >= 7500 ? 0 : 799;
-    const siteUrl = new URL(request.url).origin;
-    const metadata = { firebase_uid: user.uid };
+    const shippingAmount = subtotal >= 7000 ? 0 : 799;
+    const siteUrl = absoluteUrl("").replace(/\/$/, "");
+    const metadata = { firebase_uid: user?.uid ?? "guest" };
     const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = validatedItems.map((item) => ({
       quantity: item.quantity,
       price_data: {
@@ -55,7 +62,7 @@ export async function POST(request: Request) {
       },
     }));
     const rawIdempotencyKey = request.headers.get("idempotency-key") ?? "";
-    const fallbackKey = createHash("sha256").update(`${user.uid}:${JSON.stringify(body.items)}:${Math.floor(Date.now() / 60000)}`).digest("hex");
+    const fallbackKey = createHash("sha256").update(`${user?.uid ?? "guest"}:${JSON.stringify(body.items)}:${Math.floor(Date.now() / 60000)}`).digest("hex");
     const idempotencyKey = /^[a-zA-Z0-9_-]{16,200}$/.test(rawIdempotencyKey) ? rawIdempotencyKey : fallbackKey;
 
     const session = await stripe().checkout.sessions.create({
@@ -63,8 +70,7 @@ export async function POST(request: Request) {
       adaptive_pricing: { enabled: true },
       integration_identifier: `canprint_${Array.from(randomBytes(8), (value) => String.fromCharCode(97 + value % 26)).join("")}`,
       line_items: lineItems,
-      client_reference_id: user.uid,
-      customer_email: user.email,
+      ...(user ? { client_reference_id: user.uid, customer_email: user.email } : {}),
       customer_creation: "always",
       shipping_address_collection: { allowed_countries: ["CA", "US"] },
       phone_number_collection: { enabled: true },
@@ -88,8 +94,10 @@ export async function POST(request: Request) {
 
     if (!session.url) throw new Error("Stripe did not return a Checkout URL.");
     await adminFirestore().collection("orders").doc(session.id).set({
-      userId: user.uid,
-      email: user.email,
+      userId: user?.uid ?? null,
+      guest: isGuest,
+      trackToken: createTrackToken(),
+      email: user?.email ?? null,
       status: "pending_payment",
       currency: "CAD",
       subtotal,

@@ -2,6 +2,9 @@ import { NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { adminFirestore } from "@/lib/firebase/admin";
 import { fulfillPaidCheckout } from "@/lib/orders/fulfillment";
+import { orderConfirmationEmail, sendOrderEmail } from "@/lib/email";
+import { trackPath } from "@/lib/orders/track-token";
+import { absoluteUrl } from "@/lib/seo";
 import { stripe } from "@/lib/stripe/server";
 
 export const dynamic = "force-dynamic";
@@ -22,6 +25,26 @@ async function updateCheckoutOrder(session: Stripe.Checkout.Session, status: str
     updatedAt: new Date(),
     ...(status === "paid" ? { paidAt: new Date() } : {}),
   }, { merge: true });
+}
+
+
+/** Emails the customer their confirmation + personal tracking link, once.
+ * A no-op until Resend is configured on the server; never fails the webhook. */
+async function sendConfirmationEmailOnce(sessionId: string, session: Stripe.Checkout.Session) {
+  try {
+    const ref = adminFirestore().collection("orders").doc(sessionId);
+    const data = (await ref.get()).data() ?? {};
+    if (data.confirmationEmailSentAt) return;
+    const to = session.customer_details?.email ?? (typeof data.email === "string" ? data.email : null);
+    const token = typeof data.trackToken === "string" ? data.trackToken : null;
+    if (!to || !token) return;
+    const mail = orderConfirmationEmail({ trackUrl: absoluteUrl(trackPath(sessionId, token)) });
+    if (await sendOrderEmail({ to, ...mail })) {
+      await ref.set({ confirmationEmailSentAt: new Date() }, { merge: true });
+    }
+  } catch (reason) {
+    console.error("[stripe/webhook] confirmation email failed", reason);
+  }
 }
 
 export async function POST(request: Request) {
@@ -48,6 +71,7 @@ export async function POST(request: Request) {
         const currentSession = await stripe().checkout.sessions.retrieve(session.id);
         await updateCheckoutOrder(currentSession, "paid");
         await fulfillPaidCheckout(session.id);
+        await sendConfirmationEmailOnce(session.id, currentSession);
       } else {
         await updateCheckoutOrder(session, "processing_payment");
       }

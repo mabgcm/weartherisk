@@ -63,7 +63,7 @@ function offer(product: PrintifyProduct, variant: PrintifyVariant) {
     itemCondition: "https://schema.org/NewCondition",
     seller: { "@id": `${absoluteUrl("/")}#organization` },
     hasMerchantReturnPolicy: { "@id": `${absoluteUrl(`/products/${product.id}`)}#return-policy` },
-    shippingDetails: ["CA", "US"].map((country) => ({ "@id": `${absoluteUrl(`/products/${product.id}`)}#shipping-${variant.price >= 7500 ? "free" : "standard"}-${country}` })),
+    shippingDetails: ["CA", "US"].map((country) => ({ "@id": `${absoluteUrl(`/products/${product.id}`)}#shipping-${variant.price >= 7000 ? "free" : "standard"}-${country}` })),
   };
 }
 
@@ -102,7 +102,7 @@ export function productStructuredData(product: PrintifyProduct, category?: { slu
     ...(category ? [{ "@type": "ListItem", position: 2, name: category.title, item: absoluteUrl(`/categories/${category.slug}`) }] : []),
     { "@type": "ListItem", position: category ? 3 : 2, name: plainText(product.title), item: url },
   ] };
-  const shipping = [...new Set(variants.map((variant) => variant.price >= 7500 ? "free" : "standard"))].flatMap((rate) => ["CA", "US"].map((country) => ({
+  const shipping = [...new Set(variants.map((variant) => variant.price >= 7000 ? "free" : "standard"))].flatMap((rate) => ["CA", "US"].map((country) => ({
     "@context": "https://schema.org", "@type": "OfferShippingDetails", "@id": `${url}#shipping-${rate}-${country}`,
     shippingDestination: { "@type": "DefinedRegion", addressCountry: country },
     shippingRate: { "@type": "MonetaryAmount", value: rate === "free" ? 0 : 7.99, currency: "CAD" },

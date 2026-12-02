@@ -218,7 +218,7 @@ export default async function Home() {
       <StatementHero slides={heroSlides} />
 
       <div className="store-benefits" aria-label="Shopping information">
-        <span>Original designs</span><span>Canada & United States</span><span>Free shipping $75+ CAD</span>
+        <span>Original designs</span><span>Canada & United States</span><span>Free shipping $70+ CAD</span>
       </div>
 
       {collections.length > 0 && (
