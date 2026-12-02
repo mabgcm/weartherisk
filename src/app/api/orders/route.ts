@@ -133,8 +133,14 @@ export async function GET(request: Request) {
   try {
     const user = await verifyFirebaseToken(request);
     if (!user?.uid) return NextResponse.json({ error: "Your session could not be verified. Sign out and sign in again." }, { status: 401 });
-    const snapshot = await adminFirestore().collection("orders").where("userId", "==", user.uid).limit(100).get();
-    const orders = await Promise.all(snapshot.docs.map(async (document) => {
+    const database = adminFirestore();
+    const byUid = await database.collection("orders").where("userId", "==", user.uid).limit(100).get();
+    const documents = new Map(byUid.docs.map((document) => [document.id, document]));
+    if (user.email) {
+      const byEmail = await database.collection("orders").where("email", "==", user.email).limit(100).get();
+      for (const document of byEmail.docs) documents.set(document.id, document);
+    }
+    const orders = await Promise.all([...documents.values()].map(async (document) => {
       const saved = await reconcileCheckoutOrder(document.id, document.data());
       if (typeof saved.printifyOrderId === "string") {
         try {

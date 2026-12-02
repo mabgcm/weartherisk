@@ -11,6 +11,7 @@ import {
   type PrintifyOrder,
 } from "@/lib/printify/client";
 import { stripe } from "@/lib/stripe/server";
+import { sendOrderConfirmationEmail } from "@/lib/email/order-confirmation";
 
 type StoredItem = {
   productId?: unknown;
@@ -84,6 +85,60 @@ async function savePrintifySnapshot(sessionId: string, order: PrintifyOrder, ext
   }, { merge: true });
 }
 
+async function maybeSendConfirmationEmail(
+  sessionId: string,
+  session: Stripe.Checkout.Session,
+  data: Record<string, unknown>,
+  printifyOrder: PrintifyOrder,
+) {
+  try {
+    const to = (typeof data.email === "string" && data.email.trim()) || session.customer_details?.email?.trim();
+    if (!to) return;
+    const database = adminFirestore();
+    const orderRef = database.collection("orders").doc(sessionId);
+    const claimed = await database.runTransaction(async (transaction) => {
+      const snapshot = await transaction.get(orderRef);
+      const saved = snapshot.data() ?? {};
+      if (saved.confirmationEmailSentAt) return false;
+      const claimedAt = saved.confirmationEmailClaimedAt?.toDate?.() as Date | undefined;
+      if (claimedAt && Date.now() - claimedAt.getTime() < 10 * 60 * 1000) return false;
+      transaction.set(orderRef, { confirmationEmailClaimedAt: new Date() }, { merge: true });
+      return true;
+    });
+    if (!claimed) return;
+    const items = (Array.isArray(data.items) ? data.items : []).map((item) => {
+      const entry = item as Record<string, unknown>;
+      return {
+        title: typeof entry.title === "string" ? entry.title : "Wear The Risk product",
+        variant: typeof entry.variantTitle === "string" ? entry.variantTitle : "",
+        quantity: typeof entry.quantity === "number" ? entry.quantity : 1,
+      };
+    });
+    const connect = (printifyOrder as { printify_connect?: { url?: string } }).printify_connect;
+    const result = await sendOrderConfirmationEmail({
+      to,
+      displayId: `CPS-${sessionId.slice(-10).toUpperCase()}`,
+      items,
+      totalCents: session.amount_total ?? null,
+      currency: (session.currency ?? "cad").toUpperCase(),
+      trackingUrl: connect?.url ?? "https://weartherisk.com/track-order",
+    });
+    if (result.sent) {
+      await orderRef.set(
+        { confirmationEmailSentAt: new Date(), confirmationEmailId: result.id ?? null },
+        { merge: true },
+      );
+    } else {
+      await orderRef.set(
+        { confirmationEmailClaimedAt: null, confirmationEmailLastError: result.reason ?? "send_failed" },
+        { merge: true },
+      );
+    }
+  } catch (reason) {
+    console.error("[fulfillment] confirmation email failed", reason instanceof Error ? reason.message : "unknown");
+  }
+}
+
 export async function fulfillPaidCheckout(sessionId: string) {
   const session = await stripe().checkout.sessions.retrieve(sessionId);
   if (session.payment_status !== "paid") return { fulfilled: false, reason: "payment_not_paid" } as const;
@@ -148,6 +203,7 @@ export async function fulfillPaidCheckout(sessionId: string) {
       fulfillmentLeaseUntil: null,
       fulfillmentLastError: null,
     });
+    await maybeSendConfirmationEmail(sessionId, session, lease.data, currentOrder);
     return { fulfilled: true, printifyOrderId: currentOrder.id } as const;
   } catch (reason) {
     const message = reason instanceof Error ? reason.message : "Unknown fulfillment error";
