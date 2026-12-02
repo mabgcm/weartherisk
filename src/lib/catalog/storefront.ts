@@ -11,7 +11,7 @@ const CATALOG_TTL_MS = 30 * 60 * 1000;
 // Products kept off every listing surface (homepage, shop, collections,
 // categories, sitemap) that stay purchasable and findable via search only —
 // e.g. Matt's personal iLPostino cap (sold at cost, self-order testing).
-const SEARCH_ONLY_PRODUCT_IDS = new Set(["6b0eeae342f8a43c3d06e0d0"]);
+const SEARCH_ONLY_PRODUCT_IDS = new Set(["6b1080832f092f163c0808a7"]);
 
 let catalogCache: { value: StorefrontCatalog; expiresAt: number } | null = null;
 let catalogInFlight: Promise<StorefrontCatalog> | null = null;
