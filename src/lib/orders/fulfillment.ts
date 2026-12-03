@@ -7,6 +7,7 @@ import {
   findPrintifyOrderByExternalId,
   getPrintifyOrder,
   sendPrintifyOrderToProduction,
+  PrintifyApiError,
   type CreatePrintifyOrderInput,
   type PrintifyOrder,
 } from "@/lib/printify/client";
@@ -89,7 +90,7 @@ async function maybeSendConfirmationEmail(
   sessionId: string,
   session: Stripe.Checkout.Session,
   data: Record<string, unknown>,
-  printifyOrder: PrintifyOrder,
+  printifyOrder: PrintifyOrder | null,
 ) {
   try {
     const to = (typeof data.email === "string" && data.email.trim()) || session.customer_details?.email?.trim();
@@ -114,7 +115,7 @@ async function maybeSendConfirmationEmail(
         quantity: typeof entry.quantity === "number" ? entry.quantity : 1,
       };
     });
-    const connect = (printifyOrder as { printify_connect?: { url?: string } }).printify_connect;
+    const connect = (printifyOrder as { printify_connect?: { url?: string } } | null)?.printify_connect;
     const result = await sendOrderConfirmationEmail({
       to,
       displayId: `CPS-${sessionId.slice(-10).toUpperCase()}`,
@@ -173,22 +174,36 @@ export async function fulfillPaidCheckout(sessionId: string) {
 
   if (!lease.acquired) return { fulfilled: false, reason: "fulfillment_in_progress" } as const;
 
+  // Payment is confirmed at this point, so the confirmation email goes out
+  // before any Printify work: a Printify failure must never starve it. The
+  // claim guard inside keeps it to exactly one send across all triggers.
+  await maybeSendConfirmationEmail(sessionId, session, lease.data, null);
+
   try {
     let printifyOrder: PrintifyOrder | null = null;
     if (typeof lease.data.printifyOrderId === "string") {
       printifyOrder = await getPrintifyOrder(lease.data.printifyOrderId);
     } else {
-      printifyOrder = await findPrintifyOrderByExternalId(sessionId);
+      const label = `CPS-${sessionId.slice(-10).toUpperCase()}`;
+      printifyOrder = await findPrintifyOrderByExternalId(sessionId, label);
       if (!printifyOrder) {
         const lineItems = printifyLineItems(lease.data.items);
-        printifyOrder = await createPrintifyOrder({
-          external_id: sessionId,
-          label: `CPS-${sessionId.slice(-10).toUpperCase()}`,
-          line_items: lineItems,
-          shipping_method: 1,
-          send_shipping_notification: true,
-          address_to: printifyAddress(session),
-        });
+        try {
+          printifyOrder = await createPrintifyOrder({
+            external_id: sessionId,
+            label,
+            line_items: lineItems,
+            shipping_method: 1,
+            send_shipping_notification: true,
+            address_to: printifyAddress(session),
+          });
+        } catch (reason) {
+          // Printify can already hold this order without a visible external_id
+          // and answers the duplicate create with 409 — adopt the stored order.
+          if (!(reason instanceof PrintifyApiError) || reason.status !== 409) throw reason;
+          printifyOrder = await findPrintifyOrderByExternalId(sessionId, label);
+          if (!printifyOrder) throw reason;
+        }
       }
       await savePrintifySnapshot(sessionId, printifyOrder, { status: "ready_for_production" });
     }
@@ -203,7 +218,6 @@ export async function fulfillPaidCheckout(sessionId: string) {
       fulfillmentLeaseUntil: null,
       fulfillmentLastError: null,
     });
-    await maybeSendConfirmationEmail(sessionId, session, lease.data, currentOrder);
     return { fulfilled: true, printifyOrderId: currentOrder.id } as const;
   } catch (reason) {
     const message = reason instanceof Error ? reason.message : "Unknown fulfillment error";

@@ -46,7 +46,7 @@ Vercel is named in policy copy, `/api/region` reads its geo header, and `.vercel
 | `src/lib/printify/client.ts` | Typed product/blueprint/provider/order models and API methods |
 | `src/lib/firebase/{client,admin,customer,action-settings,models}.ts` | Browser/server SDKs, token verification, profile persistence, email action links, starter models |
 | `src/lib/stripe/server.ts` | Lazy singleton `stripe()` |
-| `src/lib/orders/fulfillment.ts` | `fulfillPaidCheckout()` and Printify production submission; sends the one-time order confirmation email after fulfillment |
+| `src/lib/orders/fulfillment.ts` | `fulfillPaidCheckout()` and Printify production submission; sends the one-time order confirmation email right after payment is confirmed (before Printify work, so Printify failures cannot starve it); existing Printify orders are matched by external_id, metadata.shop_order_id or CPS label (Printify stores the external id in metadata), and a 409 duplicate-create adopts the stored order |
 | `src/lib/email/order-confirmation.ts` | Resend order-confirmation email (RESEND_API_KEY / EMAIL_FROM env); never throws into fulfillment |
 | `src/lib/reviews/server.ts`, `src/lib/seo.ts` | Published reviews for structured data; URLs, plain text, descriptions, safe JSON-LD |
 | `public/images/{logo,logo2,logo3,fav}.png`, `public/favicon.ico`, `public/og-printstore.png` | Branding and social image assets; OG image uses Wear The Risk branding |

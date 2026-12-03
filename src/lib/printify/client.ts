@@ -79,6 +79,11 @@ export interface PrintifyShipment {
 export interface PrintifyOrder {
   id: string;
   external_id?: string;
+  label?: string;
+  metadata?: {
+    shop_order_id?: string;
+    shop_order_label?: string;
+  };
   app_order_id?: string;
   status: string;
   created_at: string;
@@ -340,11 +345,17 @@ export async function getPrintifyOrder(orderId: string): Promise<PrintifyOrder> 
   });
 }
 
-export async function findPrintifyOrderByExternalId(externalId: string) {
+export async function findPrintifyOrderByExternalId(externalId: string, label?: string) {
   let page = 1;
   do {
     const response = await getPrintifyOrders(page);
-    const match = response.data.find((order) => order.external_id === externalId);
+    const match = response.data.find(
+      (order) =>
+        order.external_id === externalId ||
+        order.metadata?.shop_order_id === externalId ||
+        (label !== undefined &&
+          (order.label === label || order.metadata?.shop_order_label === label)),
+    );
     if (match) return match;
     if (page >= response.last_page) return null;
     page += 1;
