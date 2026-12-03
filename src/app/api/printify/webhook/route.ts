@@ -2,6 +2,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { adminFirestore } from "@/lib/firebase/admin";
 import { getPrintifyOrder } from "@/lib/printify/client";
+import { maybeSendShippingEmail } from "@/lib/orders/shipping-email";
 
 export const dynamic = "force-dynamic";
 
@@ -43,14 +44,17 @@ export async function POST(request: Request) {
     if ((await eventRef.get()).exists) return NextResponse.json({ received: true, duplicate: true });
     const order = await getPrintifyOrder(event.resource.id);
     const matches = await database.collection("orders").where("printifyOrderId", "==", order.id).limit(5).get();
-    await Promise.all(matches.docs.map((document) => document.ref.set({
-      printifyStatus: order.status,
-      printifySentToProductionAt: order.sent_to_production_at ?? null,
-      printifyFulfilledAt: order.fulfilled_at ?? null,
-      printifyShipments: order.shipments ?? [],
-      fulfillmentUpdatedAt: new Date(),
-      updatedAt: new Date(),
-    }, { merge: true })));
+    await Promise.all(matches.docs.map(async (document) => {
+      await document.ref.set({
+        printifyStatus: order.status,
+        printifySentToProductionAt: order.sent_to_production_at ?? null,
+        printifyFulfilledAt: order.fulfilled_at ?? null,
+        printifyShipments: order.shipments ?? [],
+        fulfillmentUpdatedAt: new Date(),
+        updatedAt: new Date(),
+      }, { merge: true });
+      await maybeSendShippingEmail(document.id, document.data(), order);
+    }));
     await eventRef.set({ type: event.type, printifyOrderId: order.id, receivedAt: new Date() });
     return NextResponse.json({ received: true });
   } catch (reason) {

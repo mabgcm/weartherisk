@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { adminFirestore, verifyFirebaseToken } from "@/lib/firebase/admin";
 import { fulfillPaidCheckout } from "@/lib/orders/fulfillment";
 import { buildOrderTimeline } from "@/lib/orders/timeline";
+import { maybeSendShippingEmail } from "@/lib/orders/shipping-email";
 import { getPrintifyOrder, type PrintifyOrder } from "@/lib/printify/client";
 import { stripe } from "@/lib/stripe/server";
 
@@ -179,6 +180,7 @@ export async function GET(request: Request) {
             printifyShipments: printifyOrder.shipments ?? [],
             fulfillmentUpdatedAt: new Date(),
           }, { merge: true });
+          await maybeSendShippingEmail(document.id, saved, printifyOrder);
           return publicPrintifyOrder(document.id, saved, printifyOrder);
         } catch (reason) {
           console.error("[api/orders] Printify order refresh failed", { orderId: document.id, reason: reason instanceof Error ? reason.message : "unknown" });

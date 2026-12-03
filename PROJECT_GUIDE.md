@@ -48,6 +48,8 @@ Vercel is named in policy copy, `/api/region` reads its geo header, and `.vercel
 | `src/lib/stripe/server.ts` | Lazy singleton `stripe()` |
 | `src/lib/orders/fulfillment.ts` | `fulfillPaidCheckout()` and Printify production submission; sends the one-time order confirmation email right after payment is confirmed (before Printify work, so Printify failures cannot starve it); existing Printify orders are matched by external_id, metadata.shop_order_id or CPS label (Printify stores the external id in metadata), and a 409 duplicate-create adopts the stored order |
 | `src/lib/email/order-confirmation.ts` | Resend order-confirmation email (RESEND_API_KEY / EMAIL_FROM env); never throws into fulfillment |
+| `src/lib/email/shipping-notification.ts` | Resend shipped-order email with carrier, tracking number and parcel tracking link (same env); never throws |
+| `src/lib/orders/shipping-email.ts` | One-time guarded shipping-email sender (claim on the order doc); called from the Printify webhook and the account orders refresh |
 | `src/lib/orders/timeline.ts` | `buildOrderTimeline()` — pure server-side mapper from payment state + live Printify status, line-item statuses and shipments to the customer timeline steps (confirmed → in production → production completed → shipped → delivered); `src/components/order-timeline.tsx` renders them as a vertical timeline |
 | `src/lib/reviews/server.ts`, `src/lib/seo.ts` | Published reviews for structured data; URLs, plain text, descriptions, safe JSON-LD |
 | `public/images/{logo,logo2,logo3,fav}.png`, `public/favicon.ico`, `public/og-printstore.png` | Branding and social image assets; OG image uses Wear The Risk branding |
@@ -81,7 +83,7 @@ API implementations are `src/app/api/<URL suffix>/route.ts`:
 | --- | --- |
 | `POST /api/checkout` | Firebase bearer token with UID/email; validates cart, creates Stripe session, stores pending order, returns hosted URL |
 | `POST /api/stripe/webhook` | Raw-body Stripe signature; records payment/refund events, triggers paid fulfillment, deduplicates by event ID |
-| `POST /api/printify/webhook` | Raw-body HMAC `x-pfy-signature`, optional shop-ID mismatch check; retrieves live order and updates matching stored orders |
+| `POST /api/printify/webhook` | Raw-body HMAC `x-pfy-signature`, optional shop-ID mismatch check; retrieves live order, updates matching stored orders and sends the one-time shipped email when a shipment appears |
 | `GET /api/orders` | Firebase UID, checkout-email or guest customerDetails-email ownership query, up to 100 each; may reconcile payment/submit production, fetches live Printify data and attaches the computed order `timeline` steps; only paid/production orders are returned (abandoned, expired, failed and test checkouts are hidden); private/no-store |
 | `GET /api/orders/[orderId]` | UID, checkout-email or guest customerDetails-email ownership; 404 for missing/other owner's order, 409 until Printify ID exists; live detail, private/no-store |
 | `GET /api/products/[productId]/reviews` | Public published reviews, up to 100, count/average |
