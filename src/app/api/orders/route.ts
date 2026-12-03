@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { adminFirestore, verifyFirebaseToken } from "@/lib/firebase/admin";
 import { fulfillPaidCheckout } from "@/lib/orders/fulfillment";
+import { buildOrderTimeline } from "@/lib/orders/timeline";
 import { getPrintifyOrder, type PrintifyOrder } from "@/lib/printify/client";
 import { stripe } from "@/lib/stripe/server";
 
@@ -69,6 +70,20 @@ function publicPrintifyOrder(documentId: string, saved: Record<string, unknown>,
       url: shipment.url,
       deliveredAt: shipment.delivered_at ?? null,
     })),
+    timeline: buildOrderTimeline({
+      status: order.status,
+      paymentStatus: typeof saved.paymentStatus === "string" ? saved.paymentStatus : "paid",
+      createdAt: order.created_at || dateValue(saved.createdAt),
+      sentToProductionAt: order.sent_to_production_at ?? null,
+      fulfilledAt: order.fulfilled_at ?? null,
+      items: order.line_items.map((item) => ({ status: item.status })),
+      shipments: (order.shipments ?? []).map((shipment) => ({
+        carrier: shipment.carrier,
+        number: shipment.number,
+        url: shipment.url,
+        deliveredAt: shipment.delivered_at ?? null,
+      })),
+    }),
   };
 }
 
@@ -102,6 +117,15 @@ function publicPendingOrder(documentId: string, order: Record<string, unknown>) 
       unitAmount: typeof item.unitAmount === "number" ? item.unitAmount : null,
     })),
     shipments: [],
+    timeline: buildOrderTimeline({
+      status: typeof order.status === "string" ? order.status : "pending_payment",
+      paymentStatus: typeof order.paymentStatus === "string" ? order.paymentStatus : null,
+      createdAt: dateValue(order.createdAt),
+      sentToProductionAt: null,
+      fulfilledAt: null,
+      items: items.map(() => ({ status: typeof order.status === "string" ? order.status : "pending_payment" })),
+      shipments: [],
+    }),
   };
 }
 

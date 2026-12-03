@@ -243,6 +243,27 @@ h1,h2,h3 { text-wrap:balance; }
 .auth-action-page>section{box-shadow:none}
 .tracker-tools{gap:16px}
 .tracking-progress b{font-size:11px}
+.order-timeline{margin:0;padding:26px 28px;list-style:none}
+.order-timeline-step{position:relative;display:flex;gap:14px;padding-bottom:22px}
+.order-timeline-step:last-child{padding-bottom:0}
+.order-timeline-step::before{content:"";position:absolute;left:14px;top:32px;bottom:2px;width:2px;background:#ddd}
+.order-timeline-step:last-child::before{display:none}
+.order-timeline-step.is-done::before{background:var(--ink)}
+.order-timeline-dot{position:relative;z-index:1;display:grid;place-items:center;flex:none;width:30px;height:30px;border:1px solid #ccc;border-radius:50%;background:white;font-size:11px;color:rgba(23,23,23,.35)}
+.order-timeline-step.is-done .order-timeline-dot{border-color:var(--ink);background:var(--ink);color:white}
+.order-timeline-step.is-current .order-timeline-dot{border:2px solid var(--ink)}
+.order-timeline-step.is-current .order-timeline-dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.order-timeline-body{padding-top:5px;min-width:0}
+.order-timeline-label{margin:0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.order-timeline-label b{font-size:12px}
+.order-timeline-step.is-upcoming .order-timeline-label b{color:rgba(23,23,23,.35)}
+.order-timeline-label small{color:rgba(23,23,23,.5);font-size:10px}
+.order-timeline-note{margin:3px 0 0;color:rgba(23,23,23,.55);font-size:11px}
+.order-timeline-shipments{margin-top:8px;display:grid;gap:8px}
+.order-timeline-shipment{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0;padding:10px 12px;background:var(--cream);font-size:11px}
+.order-timeline-shipment small{color:rgba(23,23,23,.55)}
+.order-timeline-shipment a{color:var(--ink);font-weight:800;font-size:10px}
+@media(max-width:650px){.order-timeline{padding:22px}}
 .tracked-order>summary b,.tracked-order>summary small{font-size:12px}
 @media(max-width:600px){.account-hero h1,.track-page>header h1{font-size:40px}.account-nav button{font-size:12px}.tracking-progress b{font-size:10px}.checkout-success>div{flex-direction:column;gap:12px}.shop-section-heading{align-items:start}.shop-currency{padding-top:4px}}
 

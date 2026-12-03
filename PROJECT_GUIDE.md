@@ -48,6 +48,7 @@ Vercel is named in policy copy, `/api/region` reads its geo header, and `.vercel
 | `src/lib/stripe/server.ts` | Lazy singleton `stripe()` |
 | `src/lib/orders/fulfillment.ts` | `fulfillPaidCheckout()` and Printify production submission; sends the one-time order confirmation email right after payment is confirmed (before Printify work, so Printify failures cannot starve it); existing Printify orders are matched by external_id, metadata.shop_order_id or CPS label (Printify stores the external id in metadata), and a 409 duplicate-create adopts the stored order |
 | `src/lib/email/order-confirmation.ts` | Resend order-confirmation email (RESEND_API_KEY / EMAIL_FROM env); never throws into fulfillment |
+| `src/lib/orders/timeline.ts` | `buildOrderTimeline()` — pure server-side mapper from payment state + live Printify status, line-item statuses and shipments to the customer timeline steps (confirmed → in production → production completed → shipped → delivered); `src/components/order-timeline.tsx` renders them as a vertical timeline |
 | `src/lib/reviews/server.ts`, `src/lib/seo.ts` | Published reviews for structured data; URLs, plain text, descriptions, safe JSON-LD |
 | `public/images/{logo,logo2,logo3,fav}.png`, `public/favicon.ico`, `public/og-printstore.png` | Branding and social image assets; OG image uses Wear The Risk branding |
 | `firestore.rules`, `firestore.indexes.json`, `firebase.json` | Client access policy and Firestore deployment configuration; no composite indexes declared |
@@ -69,7 +70,7 @@ Page files follow `src/app/<route>/page.tsx`:
 | `/login`, `/register`, `/forgot-password` | `AuthForm`; Firebase email/password and reset emails; login/register honor `next` query |
 | `/auth/action` | Suspense-wrapped `FirebaseActionHandler`; reset/verification codes and continuation |
 | `/account` | `AccountDashboard`; profile, consent, order history, security emails, sign out, mail-based privacy request |
-| `/track-order` | `OrderTracker`; signed-in user's orders, local ID search, expandable details, 60-second refresh and manual refresh |
+| `/track-order` | `OrderTracker`; signed-in user's orders, local ID search, expandable details with the Printify progress timeline (`OrderTimeline`), 60-second refresh and manual refresh |
 | `/admin/catalog` | Read-only blueprint browser; `q` searches title/brand/model, 24 per page |
 | `/admin/catalog/[blueprintId]` | Blueprint detail, `provider` selection, colors/sizes/decoration; no product creation action |
 | `/about`, `/faq`, `/shipping`, `/privacy`, `/terms` | Static brand/help/policy copy; FAQ accordion and FAQPage JSON-LD |
@@ -81,7 +82,7 @@ API implementations are `src/app/api/<URL suffix>/route.ts`:
 | `POST /api/checkout` | Firebase bearer token with UID/email; validates cart, creates Stripe session, stores pending order, returns hosted URL |
 | `POST /api/stripe/webhook` | Raw-body Stripe signature; records payment/refund events, triggers paid fulfillment, deduplicates by event ID |
 | `POST /api/printify/webhook` | Raw-body HMAC `x-pfy-signature`, optional shop-ID mismatch check; retrieves live order and updates matching stored orders |
-| `GET /api/orders` | Firebase UID or checkout-email ownership query, up to 100 each; may reconcile payment/submit production, fetches live Printify data; private/no-store |
+| `GET /api/orders` | Firebase UID or checkout-email ownership query, up to 100 each; may reconcile payment/submit production, fetches live Printify data and attaches the computed order `timeline` steps; private/no-store |
 | `GET /api/orders/[orderId]` | UID ownership; 404 for missing/other owner's order, 409 until Printify ID exists; live detail, private/no-store |
 | `GET /api/products/[productId]/reviews` | Public published reviews, up to 100, count/average |
 | `POST /api/products/[productId]/reviews` | Firebase UID/email and purchase eligibility; one immediately published review per user/product |
