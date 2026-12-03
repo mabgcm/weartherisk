@@ -11,7 +11,8 @@ export async function GET(request: Request, context: RouteContext<"/api/orders/[
 
     const { orderId } = await context.params;
     const saved = await adminFirestore().collection("orders").doc(orderId).get();
-    if (!saved.exists || (saved.data()?.userId !== user.uid && saved.data()?.email !== user.email)) return NextResponse.json({ error: "Order not found." }, { status: 404 });
+    const savedData = saved.data();
+    if (!saved.exists || (savedData?.userId !== user.uid && savedData?.email !== user.email && savedData?.customerDetails?.email !== user.email)) return NextResponse.json({ error: "Order not found." }, { status: 404 });
     const printifyOrderId = saved.data()?.printifyOrderId;
     if (typeof printifyOrderId !== "string") return NextResponse.json({ error: "The order has not reached production yet." }, { status: 409 });
 

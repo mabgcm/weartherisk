@@ -163,6 +163,9 @@ export async function GET(request: Request) {
     if (user.email) {
       const byEmail = await database.collection("orders").where("email", "==", user.email).limit(100).get();
       for (const document of byEmail.docs) documents.set(document.id, document);
+      // Guest checkout orders keep the buyer email only under customerDetails.
+      const byCustomerEmail = await database.collection("orders").where("customerDetails.email", "==", user.email).limit(100).get();
+      for (const document of byCustomerEmail.docs) documents.set(document.id, document);
     }
     const orders = await Promise.all([...documents.values()].map(async (document) => {
       const saved = await reconcileCheckoutOrder(document.id, document.data());
