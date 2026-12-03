@@ -69,6 +69,27 @@ function railGroup(product: PrintifyProduct): string {
 
 const RAIL_GROUP_ORDER = ["hat", "tee", "hoodie", "sweatshirt", "long-sleeve", "tank", "statue", "sticker", "macbook-case", "phone-case", "phone-grip", "pendant", "fanny-pack", "card-holder", "luggage-tag", "poster", "magnet", "mug", "bag", "other"] as const;
 
+/** Emblem-only small items (owner rule, 2026-12-03): products that are
+ * visually just the emblem itself — custom-cut statues, kiss-cut stickers
+ * and decals, custom-shape magnets, custom-cut pendants. On the homepage
+ * these show ONE representative per emblem series (below) instead of every
+ * rank/class/crest variant; the full series stays in the store and on the
+ * collection pages. Hats, laptop/phone cases and every other product type
+ * are NOT in this set and keep their normal rail behaviour. */
+const EMBLEM_TRINKET_GROUPS = new Set(["statue", "sticker", "magnet", "pendant"]);
+
+/** Emblem series of a gamer product, from its title — mirrors the series
+ * grouping used on the collection pages. */
+function emblemSeries(product: PrintifyProduct): string {
+  const title = product.title;
+  if (/rank/i.test(title)) return "ranks";
+  if (/class/i.test(title)) return "classes";
+  if (/race crest/i.test(title)) return "race-crests";
+  if (/role/i.test(title)) return "roles";
+  if (/legendary/i.test(title)) return "legendary";
+  return "icons-crests";
+}
+
 /** Gamer rails (owner rule, 2026-11-30): the rail showcases the category's
  * variety — hats lead, then one product from every product group in turn,
  * cycling until the rail fills, so visitors see every kind of product
@@ -76,8 +97,17 @@ const RAIL_GROUP_ORDER = ["hat", "tee", "hoodie", "sweatshirt", "long-sleeve", "
  * their own group. */
 function gamerRailOrder(items: PrintifyProduct[]): PrintifyProduct[] {
   const buckets = new Map<string, PrintifyProduct[]>();
+  const seenTrinketSeries = new Set<string>();
   for (const item of flipFirst(items)) {
     const key = railGroup(item);
+    // Emblem trinkets: keep only the first item of each emblem series in
+    // this group (stable — the flagship rank/class leads its series), so
+    // the rail shows one statue, one decal etc. per series, not all of them.
+    if (EMBLEM_TRINKET_GROUPS.has(key)) {
+      const seriesKey = `${key}:${emblemSeries(item)}`;
+      if (seenTrinketSeries.has(seriesKey)) continue;
+      seenTrinketSeries.add(seriesKey);
+    }
     const bucket = buckets.get(key);
     if (bucket) bucket.push(item);
     else buckets.set(key, [item]);
