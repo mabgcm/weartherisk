@@ -187,7 +187,13 @@ export async function GET(request: Request) {
       return publicPendingOrder(document.id, saved);
     }));
     orders.sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
-    return NextResponse.json({ orders }, { headers: { "Cache-Control": "private, no-store" } });
+    // Customers only see orders that were actually paid for (or already reached
+    // production); abandoned, expired, failed and test checkouts stay hidden.
+    const visibleOrders = orders.filter((order) => {
+      if (/test_payment_paid|pending_payment|expired|payment_failed|checkout_failed/i.test(order.status)) return false;
+      return order.paymentStatus === "paid" || order.printifyOrderId !== null || /in_fulfillment|fulfillment|production/i.test(order.status);
+    });
+    return NextResponse.json({ orders: visibleOrders }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (reason) {
     console.error("[api/orders] live order lookup failed", reason instanceof Error ? reason.message : "unknown");
     return NextResponse.json({ error: "Live order status is temporarily unavailable." }, { status: 502 });

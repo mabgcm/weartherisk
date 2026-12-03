@@ -82,7 +82,7 @@ API implementations are `src/app/api/<URL suffix>/route.ts`:
 | `POST /api/checkout` | Firebase bearer token with UID/email; validates cart, creates Stripe session, stores pending order, returns hosted URL |
 | `POST /api/stripe/webhook` | Raw-body Stripe signature; records payment/refund events, triggers paid fulfillment, deduplicates by event ID |
 | `POST /api/printify/webhook` | Raw-body HMAC `x-pfy-signature`, optional shop-ID mismatch check; retrieves live order and updates matching stored orders |
-| `GET /api/orders` | Firebase UID, checkout-email or guest customerDetails-email ownership query, up to 100 each; may reconcile payment/submit production, fetches live Printify data and attaches the computed order `timeline` steps; private/no-store |
+| `GET /api/orders` | Firebase UID, checkout-email or guest customerDetails-email ownership query, up to 100 each; may reconcile payment/submit production, fetches live Printify data and attaches the computed order `timeline` steps; only paid/production orders are returned (abandoned, expired, failed and test checkouts are hidden); private/no-store |
 | `GET /api/orders/[orderId]` | UID, checkout-email or guest customerDetails-email ownership; 404 for missing/other owner's order, 409 until Printify ID exists; live detail, private/no-store |
 | `GET /api/products/[productId]/reviews` | Public published reviews, up to 100, count/average |
 | `POST /api/products/[productId]/reviews` | Firebase UID/email and purchase eligibility; one immediately published review per user/product |
