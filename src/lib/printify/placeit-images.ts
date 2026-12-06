@@ -67,6 +67,65 @@ export const PLACEIT_MAIN_IMAGES: Record<string, string> = {
   "6b04b0c93f8c94f4f8080536": "6b04b0c93f8c94f4f8080536-main.webp",
   "6b04b1b77db24665390ae517": "6b04b1b77db24665390ae517-main.webp",
   "6b04b1bb20f8128ca40b47e2": "6b04b1bb20f8128ca40b47e2-main.webp",
+
+  // Artistic gamer apparel line (2026-12-05): 9 artistic designs x 6
+  // garments, black only. Main image = male model shot (women's tee: the
+  // studio front shot). Models chosen by Ariel, approved by Matt
+  // 2026-12-05; final render sheet approved by Matt 2026-12-05.
+  "6b138fabaaa6514818019fd7": "6b138fabaaa6514818019fd7-main.webp", // Challenger Rank Art — T-Shirt
+  "6b138fc91fc560002406f78c": "6b138fc91fc560002406f78c-main.webp", // Challenger Rank Art — Long Sleeve Tee
+  "6b138fcfe4aa8b799704306c": "6b138fcfe4aa8b799704306c-main.webp", // Challenger Rank Art — Sweatshirt
+  "6b138fd6fd7aa25c1309c067": "6b138fd6fd7aa25c1309c067-main.webp", // Challenger Rank Art — Hoodie
+  "6b138fdbfd7aa25c1309c076": "6b138fdbfd7aa25c1309c076-main.webp", // Challenger Rank Art — Zip Hoodie
+  "6b138fe07d5c933dc90b718f": "6b138fe07d5c933dc90b718f-main.webp", // Challenger Rank Art — Women's T-Shirt
+  "6b138fecfd7aa25c1309c093": "6b138fecfd7aa25c1309c093-main.webp", // Rank 14 Grand Marshal — T-Shirt
+  "6b138ff3fb78e1adde036c81": "6b138ff3fb78e1adde036c81-main.webp", // Rank 14 Grand Marshal — Long Sleeve Tee
+  "6b138ff8bd6cc083700b7a52": "6b138ff8bd6cc083700b7a52-main.webp", // Rank 14 Grand Marshal — Sweatshirt
+  "6b138ffdfd363f7a470ab978": "6b138ffdfd363f7a470ab978-main.webp", // Rank 14 Grand Marshal — Hoodie
+  "6b139002fd7aa25c1309c0ca": "6b139002fd7aa25c1309c0ca-main.webp", // Rank 14 Grand Marshal — Zip Hoodie
+  "6b1390081fc560002406f7e9": "6b1390081fc560002406f7e9-main.webp", // Rank 14 Grand Marshal — Women's T-Shirt
+  "6b139018a63dee097807b5f4": "6b139018a63dee097807b5f4-main.webp", // Keep Calm and Blame the Jungler — T-Shirt
+  "6b13901fa63dee097807b600": "6b13901fa63dee097807b600-main.webp", // Keep Calm and Blame the Jungler — Long Sleeve Tee
+  "6b139023ec5103746d0499e7": "6b139023ec5103746d0499e7-main.webp", // Keep Calm and Blame the Jungler — Sweatshirt
+  "6b13902993b562136e061d3d": "6b13902993b562136e061d3d-main.webp", // Keep Calm and Blame the Jungler — Hoodie
+  "6b13902eda0bbcae17044243": "6b13902eda0bbcae17044243-main.webp", // Keep Calm and Blame the Jungler — Zip Hoodie
+  "6b139032ec5103746d0499e9": "6b139032ec5103746d0499e9-main.webp", // Keep Calm and Blame the Jungler — Women's T-Shirt
+  "6b139040fd7aa25c1309c126": "6b139040fd7aa25c1309c126-main.webp", // Bronze 4 Life — T-Shirt
+  "6b1390479e3745bc4f076b05": "6b1390479e3745bc4f076b05-main.webp", // Bronze 4 Life — Long Sleeve Tee
+  "6b13904bfb78e1adde036cf8": "6b13904bfb78e1adde036cf8-main.webp", // Bronze 4 Life — Sweatshirt
+  "6b139052a2e44d23110c6f55": "6b139052a2e44d23110c6f55-main.webp", // Bronze 4 Life — Hoodie
+  "6b139057fb78e1adde036d03": "6b139057fb78e1adde036d03-main.webp", // Bronze 4 Life — Zip Hoodie
+  "6b13905baaa651481801a0b5": "6b13905baaa651481801a0b5-main.webp", // Bronze 4 Life — Women's T-Shirt
+  "6b139067fd7aa25c1309c154": "6b139067fd7aa25c1309c154-main.webp", // Jungle Diff — T-Shirt
+  "6b13906dda0bbcae17044276": "6b13906dda0bbcae17044276-main.webp", // Jungle Diff — Long Sleeve Tee
+  "6b139072fd7aa25c1309c160": "6b139072fd7aa25c1309c160-main.webp", // Jungle Diff — Sweatshirt
+  "6b139078810e52639207e06e": "6b139078810e52639207e06e-main.webp", // Jungle Diff — Hoodie
+  "6b13907efd7aa25c1309c16f": "6b13907efd7aa25c1309c16f-main.webp", // Jungle Diff — Zip Hoodie
+  "6b13908226bb0f978602fbcf": "6b13908226bb0f978602fbcf-main.webp", // Jungle Diff — Women's T-Shirt
+  "6b139099a2e44d23110c6f9f": "6b139099a2e44d23110c6f9f-main.webp", // Support Lives Matter — T-Shirt
+  "6b1390a1a2e44d23110c6fa6": "6b1390a1a2e44d23110c6fa6-main.webp", // Support Lives Matter — Long Sleeve Tee
+  "6b1390a5a2e44d23110c6fb2": "6b1390a5a2e44d23110c6fb2-main.webp", // Support Lives Matter — Sweatshirt
+  "6b1390ac1fc560002406f886": "6b1390ac1fc560002406f886-main.webp", // Support Lives Matter — Hoodie
+  "6b1390b0bd6cc083700b7b01": "6b1390b0bd6cc083700b7b01-main.webp", // Support Lives Matter — Zip Hoodie
+  "6b1390b57d5c933dc90b7247": "6b1390b57d5c933dc90b7247-main.webp", // Support Lives Matter — Women's T-Shirt
+  "6b1390c3da0bbcae170442fe": "6b1390c3da0bbcae170442fe-main.webp", // For The Horde — T-Shirt
+  "6b1390caa2e44d23110c6ff1": "6b1390caa2e44d23110c6ff1-main.webp", // For The Horde — Long Sleeve Tee
+  "6b1390cea2e44d23110c6ffa": "6b1390cea2e44d23110c6ffa-main.webp", // For The Horde — Sweatshirt
+  "6b1390d4a63dee097807b6df": "6b1390d4a63dee097807b6df-main.webp", // For The Horde — Hoodie
+  "6b1390d9a63dee097807b6e4": "6b1390d9a63dee097807b6e4-main.webp", // For The Horde — Zip Hoodie
+  "6b1390dd7d5c933dc90b726a": "6b1390dd7d5c933dc90b726a-main.webp", // For The Horde — Women's T-Shirt
+  "6b1390ebda0bbcae17044321": "6b1390ebda0bbcae17044321-main.webp", // For The Alliance — T-Shirt
+  "6b1390f2810e52639207e0b8": "6b1390f2810e52639207e0b8-main.webp", // For The Alliance — Long Sleeve Tee
+  "6b1390f8fd7aa25c1309c1eb": "6b1390f8fd7aa25c1309c1eb-main.webp", // For The Alliance — Sweatshirt
+  "6b1390febd6cc083700b7b42": "6b1390febd6cc083700b7b42-main.webp", // For The Alliance — Hoodie
+  "6b13910326bb0f978602fc29": "6b13910326bb0f978602fc29-main.webp", // For The Alliance — Zip Hoodie
+  "6b139107fd7aa25c1309c201": "6b139107fd7aa25c1309c201-main.webp", // For The Alliance — Women's T-Shirt
+  "6b139114bd6cc083700b7b5f": "6b139114bd6cc083700b7b5f-main.webp", // Dalaran University — T-Shirt
+  "6b13911b9e3745bc4f076bb6": "6b13911b9e3745bc4f076bb6-main.webp", // Dalaran University — Long Sleeve Tee
+  "6b139120bd6cc083700b7b7b": "6b139120bd6cc083700b7b7b-main.webp", // Dalaran University — Sweatshirt
+  "6b139126810e52639207e0ec": "6b139126810e52639207e0ec-main.webp", // Dalaran University — Hoodie
+  "6b13912bbd6cc083700b7b92": "6b13912bbd6cc083700b7b92-main.webp", // Dalaran University — Zip Hoodie
+  "6b13912fa2e44d23110c7063": "6b13912fa2e44d23110c7063-main.webp", // Dalaran University — Women's T-Shirt
 };
 
 /**
@@ -430,6 +489,226 @@ export const PLACEIT_CARD_FLIPS: Record<string, PlaceitCardFlip> = {
     front: "6acda592a5512e09e90a403a-card-front-fit.webp",
     back: "6acda592a5512e09e90a403a-card-back.webp",
   },
+
+  // Artistic gamer apparel line (2026-12-05): card front = male model,
+  // flip = female model — Matt's explicit exception to the same-model
+  // flip rule for this line (women's tee: studio shot -> close-up shot).
+  "6b138fabaaa6514818019fd7": {
+    front: "6b138fabaaa6514818019fd7-card-front.webp",
+    back: "6b138fabaaa6514818019fd7-card-back.webp",
+  }, // Challenger Rank Art — T-Shirt
+  "6b138fc91fc560002406f78c": {
+    front: "6b138fc91fc560002406f78c-card-front.webp",
+    back: "6b138fc91fc560002406f78c-card-back.webp",
+  }, // Challenger Rank Art — Long Sleeve Tee
+  "6b138fcfe4aa8b799704306c": {
+    front: "6b138fcfe4aa8b799704306c-card-front.webp",
+    back: "6b138fcfe4aa8b799704306c-card-back.webp",
+  }, // Challenger Rank Art — Sweatshirt
+  "6b138fd6fd7aa25c1309c067": {
+    front: "6b138fd6fd7aa25c1309c067-card-front.webp",
+    back: "6b138fd6fd7aa25c1309c067-card-back.webp",
+  }, // Challenger Rank Art — Hoodie
+  "6b138fdbfd7aa25c1309c076": {
+    front: "6b138fdbfd7aa25c1309c076-card-front.webp",
+    back: "6b138fdbfd7aa25c1309c076-card-back.webp",
+  }, // Challenger Rank Art — Zip Hoodie
+  "6b138fe07d5c933dc90b718f": {
+    front: "6b138fe07d5c933dc90b718f-card-front.webp",
+    back: "6b138fe07d5c933dc90b718f-card-back.webp",
+  }, // Challenger Rank Art — Women's T-Shirt
+  "6b138fecfd7aa25c1309c093": {
+    front: "6b138fecfd7aa25c1309c093-card-front.webp",
+    back: "6b138fecfd7aa25c1309c093-card-back.webp",
+  }, // Rank 14 Grand Marshal — T-Shirt
+  "6b138ff3fb78e1adde036c81": {
+    front: "6b138ff3fb78e1adde036c81-card-front.webp",
+    back: "6b138ff3fb78e1adde036c81-card-back.webp",
+  }, // Rank 14 Grand Marshal — Long Sleeve Tee
+  "6b138ff8bd6cc083700b7a52": {
+    front: "6b138ff8bd6cc083700b7a52-card-front.webp",
+    back: "6b138ff8bd6cc083700b7a52-card-back.webp",
+  }, // Rank 14 Grand Marshal — Sweatshirt
+  "6b138ffdfd363f7a470ab978": {
+    front: "6b138ffdfd363f7a470ab978-card-front.webp",
+    back: "6b138ffdfd363f7a470ab978-card-back.webp",
+  }, // Rank 14 Grand Marshal — Hoodie
+  "6b139002fd7aa25c1309c0ca": {
+    front: "6b139002fd7aa25c1309c0ca-card-front.webp",
+    back: "6b139002fd7aa25c1309c0ca-card-back.webp",
+  }, // Rank 14 Grand Marshal — Zip Hoodie
+  "6b1390081fc560002406f7e9": {
+    front: "6b1390081fc560002406f7e9-card-front.webp",
+    back: "6b1390081fc560002406f7e9-card-back.webp",
+  }, // Rank 14 Grand Marshal — Women's T-Shirt
+  "6b139018a63dee097807b5f4": {
+    front: "6b139018a63dee097807b5f4-card-front.webp",
+    back: "6b139018a63dee097807b5f4-card-back.webp",
+  }, // Keep Calm and Blame the Jungler — T-Shirt
+  "6b13901fa63dee097807b600": {
+    front: "6b13901fa63dee097807b600-card-front.webp",
+    back: "6b13901fa63dee097807b600-card-back.webp",
+  }, // Keep Calm and Blame the Jungler — Long Sleeve Tee
+  "6b139023ec5103746d0499e7": {
+    front: "6b139023ec5103746d0499e7-card-front.webp",
+    back: "6b139023ec5103746d0499e7-card-back.webp",
+  }, // Keep Calm and Blame the Jungler — Sweatshirt
+  "6b13902993b562136e061d3d": {
+    front: "6b13902993b562136e061d3d-card-front.webp",
+    back: "6b13902993b562136e061d3d-card-back.webp",
+  }, // Keep Calm and Blame the Jungler — Hoodie
+  "6b13902eda0bbcae17044243": {
+    front: "6b13902eda0bbcae17044243-card-front.webp",
+    back: "6b13902eda0bbcae17044243-card-back.webp",
+  }, // Keep Calm and Blame the Jungler — Zip Hoodie
+  "6b139032ec5103746d0499e9": {
+    front: "6b139032ec5103746d0499e9-card-front.webp",
+    back: "6b139032ec5103746d0499e9-card-back.webp",
+  }, // Keep Calm and Blame the Jungler — Women's T-Shirt
+  "6b139040fd7aa25c1309c126": {
+    front: "6b139040fd7aa25c1309c126-card-front.webp",
+    back: "6b139040fd7aa25c1309c126-card-back.webp",
+  }, // Bronze 4 Life — T-Shirt
+  "6b1390479e3745bc4f076b05": {
+    front: "6b1390479e3745bc4f076b05-card-front.webp",
+    back: "6b1390479e3745bc4f076b05-card-back.webp",
+  }, // Bronze 4 Life — Long Sleeve Tee
+  "6b13904bfb78e1adde036cf8": {
+    front: "6b13904bfb78e1adde036cf8-card-front.webp",
+    back: "6b13904bfb78e1adde036cf8-card-back.webp",
+  }, // Bronze 4 Life — Sweatshirt
+  "6b139052a2e44d23110c6f55": {
+    front: "6b139052a2e44d23110c6f55-card-front.webp",
+    back: "6b139052a2e44d23110c6f55-card-back.webp",
+  }, // Bronze 4 Life — Hoodie
+  "6b139057fb78e1adde036d03": {
+    front: "6b139057fb78e1adde036d03-card-front.webp",
+    back: "6b139057fb78e1adde036d03-card-back.webp",
+  }, // Bronze 4 Life — Zip Hoodie
+  "6b13905baaa651481801a0b5": {
+    front: "6b13905baaa651481801a0b5-card-front.webp",
+    back: "6b13905baaa651481801a0b5-card-back.webp",
+  }, // Bronze 4 Life — Women's T-Shirt
+  "6b139067fd7aa25c1309c154": {
+    front: "6b139067fd7aa25c1309c154-card-front.webp",
+    back: "6b139067fd7aa25c1309c154-card-back.webp",
+  }, // Jungle Diff — T-Shirt
+  "6b13906dda0bbcae17044276": {
+    front: "6b13906dda0bbcae17044276-card-front.webp",
+    back: "6b13906dda0bbcae17044276-card-back.webp",
+  }, // Jungle Diff — Long Sleeve Tee
+  "6b139072fd7aa25c1309c160": {
+    front: "6b139072fd7aa25c1309c160-card-front.webp",
+    back: "6b139072fd7aa25c1309c160-card-back.webp",
+  }, // Jungle Diff — Sweatshirt
+  "6b139078810e52639207e06e": {
+    front: "6b139078810e52639207e06e-card-front.webp",
+    back: "6b139078810e52639207e06e-card-back.webp",
+  }, // Jungle Diff — Hoodie
+  "6b13907efd7aa25c1309c16f": {
+    front: "6b13907efd7aa25c1309c16f-card-front.webp",
+    back: "6b13907efd7aa25c1309c16f-card-back.webp",
+  }, // Jungle Diff — Zip Hoodie
+  "6b13908226bb0f978602fbcf": {
+    front: "6b13908226bb0f978602fbcf-card-front.webp",
+    back: "6b13908226bb0f978602fbcf-card-back.webp",
+  }, // Jungle Diff — Women's T-Shirt
+  "6b139099a2e44d23110c6f9f": {
+    front: "6b139099a2e44d23110c6f9f-card-front.webp",
+    back: "6b139099a2e44d23110c6f9f-card-back.webp",
+  }, // Support Lives Matter — T-Shirt
+  "6b1390a1a2e44d23110c6fa6": {
+    front: "6b1390a1a2e44d23110c6fa6-card-front.webp",
+    back: "6b1390a1a2e44d23110c6fa6-card-back.webp",
+  }, // Support Lives Matter — Long Sleeve Tee
+  "6b1390a5a2e44d23110c6fb2": {
+    front: "6b1390a5a2e44d23110c6fb2-card-front.webp",
+    back: "6b1390a5a2e44d23110c6fb2-card-back.webp",
+  }, // Support Lives Matter — Sweatshirt
+  "6b1390ac1fc560002406f886": {
+    front: "6b1390ac1fc560002406f886-card-front.webp",
+    back: "6b1390ac1fc560002406f886-card-back.webp",
+  }, // Support Lives Matter — Hoodie
+  "6b1390b0bd6cc083700b7b01": {
+    front: "6b1390b0bd6cc083700b7b01-card-front.webp",
+    back: "6b1390b0bd6cc083700b7b01-card-back.webp",
+  }, // Support Lives Matter — Zip Hoodie
+  "6b1390b57d5c933dc90b7247": {
+    front: "6b1390b57d5c933dc90b7247-card-front.webp",
+    back: "6b1390b57d5c933dc90b7247-card-back.webp",
+  }, // Support Lives Matter — Women's T-Shirt
+  "6b1390c3da0bbcae170442fe": {
+    front: "6b1390c3da0bbcae170442fe-card-front.webp",
+    back: "6b1390c3da0bbcae170442fe-card-back.webp",
+  }, // For The Horde — T-Shirt
+  "6b1390caa2e44d23110c6ff1": {
+    front: "6b1390caa2e44d23110c6ff1-card-front.webp",
+    back: "6b1390caa2e44d23110c6ff1-card-back.webp",
+  }, // For The Horde — Long Sleeve Tee
+  "6b1390cea2e44d23110c6ffa": {
+    front: "6b1390cea2e44d23110c6ffa-card-front.webp",
+    back: "6b1390cea2e44d23110c6ffa-card-back.webp",
+  }, // For The Horde — Sweatshirt
+  "6b1390d4a63dee097807b6df": {
+    front: "6b1390d4a63dee097807b6df-card-front.webp",
+    back: "6b1390d4a63dee097807b6df-card-back.webp",
+  }, // For The Horde — Hoodie
+  "6b1390d9a63dee097807b6e4": {
+    front: "6b1390d9a63dee097807b6e4-card-front.webp",
+    back: "6b1390d9a63dee097807b6e4-card-back.webp",
+  }, // For The Horde — Zip Hoodie
+  "6b1390dd7d5c933dc90b726a": {
+    front: "6b1390dd7d5c933dc90b726a-card-front.webp",
+    back: "6b1390dd7d5c933dc90b726a-card-back.webp",
+  }, // For The Horde — Women's T-Shirt
+  "6b1390ebda0bbcae17044321": {
+    front: "6b1390ebda0bbcae17044321-card-front.webp",
+    back: "6b1390ebda0bbcae17044321-card-back.webp",
+  }, // For The Alliance — T-Shirt
+  "6b1390f2810e52639207e0b8": {
+    front: "6b1390f2810e52639207e0b8-card-front.webp",
+    back: "6b1390f2810e52639207e0b8-card-back.webp",
+  }, // For The Alliance — Long Sleeve Tee
+  "6b1390f8fd7aa25c1309c1eb": {
+    front: "6b1390f8fd7aa25c1309c1eb-card-front.webp",
+    back: "6b1390f8fd7aa25c1309c1eb-card-back.webp",
+  }, // For The Alliance — Sweatshirt
+  "6b1390febd6cc083700b7b42": {
+    front: "6b1390febd6cc083700b7b42-card-front.webp",
+    back: "6b1390febd6cc083700b7b42-card-back.webp",
+  }, // For The Alliance — Hoodie
+  "6b13910326bb0f978602fc29": {
+    front: "6b13910326bb0f978602fc29-card-front.webp",
+    back: "6b13910326bb0f978602fc29-card-back.webp",
+  }, // For The Alliance — Zip Hoodie
+  "6b139107fd7aa25c1309c201": {
+    front: "6b139107fd7aa25c1309c201-card-front.webp",
+    back: "6b139107fd7aa25c1309c201-card-back.webp",
+  }, // For The Alliance — Women's T-Shirt
+  "6b139114bd6cc083700b7b5f": {
+    front: "6b139114bd6cc083700b7b5f-card-front.webp",
+    back: "6b139114bd6cc083700b7b5f-card-back.webp",
+  }, // Dalaran University — T-Shirt
+  "6b13911b9e3745bc4f076bb6": {
+    front: "6b13911b9e3745bc4f076bb6-card-front.webp",
+    back: "6b13911b9e3745bc4f076bb6-card-back.webp",
+  }, // Dalaran University — Long Sleeve Tee
+  "6b139120bd6cc083700b7b7b": {
+    front: "6b139120bd6cc083700b7b7b-card-front.webp",
+    back: "6b139120bd6cc083700b7b7b-card-back.webp",
+  }, // Dalaran University — Sweatshirt
+  "6b139126810e52639207e0ec": {
+    front: "6b139126810e52639207e0ec-card-front.webp",
+    back: "6b139126810e52639207e0ec-card-back.webp",
+  }, // Dalaran University — Hoodie
+  "6b13912bbd6cc083700b7b92": {
+    front: "6b13912bbd6cc083700b7b92-card-front.webp",
+    back: "6b13912bbd6cc083700b7b92-card-back.webp",
+  }, // Dalaran University — Zip Hoodie
+  "6b13912fa2e44d23110c7063": {
+    front: "6b13912fa2e44d23110c7063-card-front.webp",
+    back: "6b13912fa2e44d23110c7063-card-back.webp",
+  }, // Dalaran University — Women's T-Shirt
 };
 
 export function placeitCardFlip(productId: string): { front: string; back?: string; backVideo?: string } | undefined {

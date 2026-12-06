@@ -43,6 +43,68 @@ function flipFirst(items: PrintifyProduct[]): PrintifyProduct[] {
 
 const GAMER_RAIL_SLUGS = new Set(["wow", "league-of-legends"]);
 
+/** Artistic gamer apparel line (Matt's order, 2026-12-05): these products
+ * lead their game's homepage rail, ahead of the usual group rotation.
+ * Within the lead block they keep the same one-per-group cycle, so the
+ * front of the rail still shows garment variety. */
+const ARTISTIC_GAMER_IDS = new Set([
+  "6b138fabaaa6514818019fd7",
+  "6b138fc91fc560002406f78c",
+  "6b138fcfe4aa8b799704306c",
+  "6b138fd6fd7aa25c1309c067",
+  "6b138fdbfd7aa25c1309c076",
+  "6b138fe07d5c933dc90b718f",
+  "6b138fecfd7aa25c1309c093",
+  "6b138ff3fb78e1adde036c81",
+  "6b138ff8bd6cc083700b7a52",
+  "6b138ffdfd363f7a470ab978",
+  "6b139002fd7aa25c1309c0ca",
+  "6b1390081fc560002406f7e9",
+  "6b139018a63dee097807b5f4",
+  "6b13901fa63dee097807b600",
+  "6b139023ec5103746d0499e7",
+  "6b13902993b562136e061d3d",
+  "6b13902eda0bbcae17044243",
+  "6b139032ec5103746d0499e9",
+  "6b139040fd7aa25c1309c126",
+  "6b1390479e3745bc4f076b05",
+  "6b13904bfb78e1adde036cf8",
+  "6b139052a2e44d23110c6f55",
+  "6b139057fb78e1adde036d03",
+  "6b13905baaa651481801a0b5",
+  "6b139067fd7aa25c1309c154",
+  "6b13906dda0bbcae17044276",
+  "6b139072fd7aa25c1309c160",
+  "6b139078810e52639207e06e",
+  "6b13907efd7aa25c1309c16f",
+  "6b13908226bb0f978602fbcf",
+  "6b139099a2e44d23110c6f9f",
+  "6b1390a1a2e44d23110c6fa6",
+  "6b1390a5a2e44d23110c6fb2",
+  "6b1390ac1fc560002406f886",
+  "6b1390b0bd6cc083700b7b01",
+  "6b1390b57d5c933dc90b7247",
+  "6b1390c3da0bbcae170442fe",
+  "6b1390caa2e44d23110c6ff1",
+  "6b1390cea2e44d23110c6ffa",
+  "6b1390d4a63dee097807b6df",
+  "6b1390d9a63dee097807b6e4",
+  "6b1390dd7d5c933dc90b726a",
+  "6b1390ebda0bbcae17044321",
+  "6b1390f2810e52639207e0b8",
+  "6b1390f8fd7aa25c1309c1eb",
+  "6b1390febd6cc083700b7b42",
+  "6b13910326bb0f978602fc29",
+  "6b139107fd7aa25c1309c201",
+  "6b139114bd6cc083700b7b5f",
+  "6b13911b9e3745bc4f076bb6",
+  "6b139120bd6cc083700b7b7b",
+  "6b139126810e52639207e0ec",
+  "6b13912bbd6cc083700b7b92",
+  "6b13912fa2e44d23110c7063",
+]);
+
+
 function railGroup(product: PrintifyProduct): string {
   const t = product.title.toLowerCase();
   if (t.includes("fanny pack")) return "fanny-pack";
@@ -95,7 +157,7 @@ function emblemSeries(product: PrintifyProduct): string {
  * cycling until the rail fills, so visitors see every kind of product
  * instead of a run of a single type. Flip products keep their lead inside
  * their own group. */
-function gamerRailOrder(items: PrintifyProduct[]): PrintifyProduct[] {
+function gamerRotation(items: PrintifyProduct[]): PrintifyProduct[] {
   const buckets = new Map<string, PrintifyProduct[]>();
   const seenTrinketSeries = new Set<string>();
   for (const item of flipFirst(items)) {
@@ -125,6 +187,16 @@ function gamerRailOrder(items: PrintifyProduct[]): PrintifyProduct[] {
     }
   }
   return order;
+}
+
+/** Gamer rail order: the artistic gamer line leads its game's rail
+ * (Matt's order, 2026-12-05); everything else follows in the standard
+ * group rotation. */
+function gamerRailOrder(items: PrintifyProduct[]): PrintifyProduct[] {
+  const featured = items.filter((item) => ARTISTIC_GAMER_IDS.has(item.id));
+  if (!featured.length) return gamerRotation(items);
+  const rest = items.filter((item) => !ARTISTIC_GAMER_IDS.has(item.id));
+  return [...gamerRotation(featured), ...gamerRotation(rest)];
 }
 
 function railOrder(slug: string, items: PrintifyProduct[]): PrintifyProduct[] {
