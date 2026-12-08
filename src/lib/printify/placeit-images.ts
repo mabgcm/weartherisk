@@ -62,8 +62,6 @@ export const PLACEIT_MAIN_IMAGES: Record<string, string> = {
   "6acda5faa1d50970330cfaa9": "6acda5faa1d50970330cfaa9-main.webp",
   "6acda5fea1d50970330cfaad": "6acda5fea1d50970330cfaad-main.webp",
   "6acda6005ad52517170bcd9f": "6acda6005ad52517170bcd9f-main.webp",
-  "6b049f1a18360f38340d3cf9": "6b049f1a18360f38340d3cf9-main.webp",
-  "6b04a3efed3afb171d089736": "6b04a3efed3afb171d089736-main.webp",
   "6b04b0c93f8c94f4f8080536": "6b04b0c93f8c94f4f8080536-main.webp",
   "6b04b1b77db24665390ae517": "6b04b1b77db24665390ae517-main.webp",
   "6b04b1bb20f8128ca40b47e2": "6b04b1bb20f8128ca40b47e2-main.webp",
@@ -144,44 +142,6 @@ export function placeitHeroImage(productId: string): string | undefined {
   const file = PLACEIT_HERO_IMAGES[productId];
   return file ? `${PLACEIT_BLOB_BASE}/${file}` : undefined;
 }
-
-/**
- * Lifestyle gallery images (Matt, 2026-12-06): product id -> hosted file
- * name. For a product with an entry here, the lifestyle shot is appended
- * to the product-page gallery after the Printify mockups (cards keep
- * leading with the product's own front mockup). Currently the 24 custom
- * cut statues (WoW ranks 1-14 + LoL ranks): the real statue render
- * composited onto a gaming-desk scene, approved by Matt 2026-12-07.
- * Same Blob folder as the main images.
- */
-export const LIFESTYLE_IMAGES: Record<string, string> = {
-  // WoW rank statues (blueprint 2760)
-  "6b0755ea31aa8d3ed10b4e84": "6b0755ea31aa8d3ed10b4e84-lifestyle.webp", // Rank 1
-  "6b0755f1d138ceaec8028428": "6b0755f1d138ceaec8028428-lifestyle.webp", // Rank 2
-  "6b0755f8ee8120dbb70bd5cd": "6b0755f8ee8120dbb70bd5cd-lifestyle.webp", // Rank 3
-  "6b0755ff7cf00fd59d01df64": "6b0755ff7cf00fd59d01df64-lifestyle.webp", // Rank 4
-  "6b075606d138ceaec802843f": "6b075606d138ceaec802843f-lifestyle.webp", // Rank 5
-  "6b07560da9e4052d73012e3e": "6b07560da9e4052d73012e3e-lifestyle.webp", // Rank 6
-  "6b075614078b6146180c37aa": "6b075614078b6146180c37aa-lifestyle.webp", // Rank 7
-  "6b07561b31aa8d3ed10b4ecb": "6b07561b31aa8d3ed10b4ecb-lifestyle.webp", // Rank 8
-  "6b07562231aa8d3ed10b4ed2": "6b07562231aa8d3ed10b4ed2-lifestyle.webp", // Rank 9
-  "6b07562ad5ac98055600749d": "6b07562ad5ac98055600749d-lifestyle.webp", // Rank 10
-  "6b075632fde4b92e8a04b1e5": "6b075632fde4b92e8a04b1e5-lifestyle.webp", // Rank 11
-  "6b07563ad138ceaec80284a1": "6b07563ad138ceaec80284a1-lifestyle.webp", // Rank 12
-  "6b075641fde4b92e8a04b1ff": "6b075641fde4b92e8a04b1ff-lifestyle.webp", // Rank 13
-  "6b075649078b6146180c37f8": "6b075649078b6146180c37f8-lifestyle.webp", // Rank 14
-  // LoL rank statues (blueprint 2760)
-  "6b071c859a522fe031021b23": "6b071c859a522fe031021b23-lifestyle.webp", // Iron
-  "6b071c8ec6bc73e2d8059306": "6b071c8ec6bc73e2d8059306-lifestyle.webp", // Bronze
-  "6b071c96fde4b92e8a046ac0": "6b071c96fde4b92e8a046ac0-lifestyle.webp", // Silver
-  "6b071c9e32b4d5c00b0cd553": "6b071c9e32b4d5c00b0cd553-lifestyle.webp", // Gold
-  "6b071ca6fde4b92e8a046aed": "6b071ca6fde4b92e8a046aed-lifestyle.webp", // Platinum
-  "6b071caed138ceaec8023ab4": "6b071caed138ceaec8023ab4-lifestyle.webp", // Emerald
-  "6b071cb688dd636bed077958": "6b071cb688dd636bed077958-lifestyle.webp", // Diamond
-  "6b071cbf78a426fd180c3f72": "6b071cbf78a426fd180c3f72-lifestyle.webp", // Master
-  "6b071cc77cf00fd59d019839": "6b071cc77cf00fd59d019839-lifestyle.webp", // Grandmaster
-  "6b071ccf7cf00fd59d019848": "6b071ccf7cf00fd59d019848-lifestyle.webp", // Challenger
-};
 
 /**
  * Homepage card flip media (Matt, 2026-11-28): a card leads with a Placeit
