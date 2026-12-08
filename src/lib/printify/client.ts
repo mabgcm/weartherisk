@@ -1,7 +1,7 @@
 import "server-only";
 
 import { STUDIO_ANGLES, STUDIO_BLOB_BASE, STUDIO_SET_VARIANTS } from "./studio-sets";
-import { PLACEIT_BLOB_BASE, PLACEIT_MAIN_IMAGES } from "./placeit-images";
+import { LIFESTYLE_IMAGES, PLACEIT_BLOB_BASE, PLACEIT_MAIN_IMAGES } from "./placeit-images";
 
 const PRINTIFY_API_URL = "https://api.printify.com/v1";
 
@@ -269,10 +269,33 @@ function placeitImagesFor(product: PrintifyProduct): PrintifyImage[] {
   ];
 }
 
+/**
+ * Lifestyle gallery images: for a product with a lifestyle shot (see
+ * LIFESTYLE_IMAGES), return it tagged with every enabled variant so the
+ * product page can append it to the gallery. Never the default image —
+ * cards and the gallery keep leading with the product's own mockup.
+ */
+function lifestyleImagesFor(product: PrintifyProduct): PrintifyImage[] {
+  const file = LIFESTYLE_IMAGES[product.id];
+  if (!file) return [];
+  const variantIds = product.variants.filter((variant) => variant.is_enabled).map((variant) => variant.id);
+  return [
+    {
+      src: `${PLACEIT_BLOB_BASE}/${file}`,
+      position: "lifestyle",
+      is_default: false,
+      variant_ids: variantIds,
+    },
+  ];
+}
+
 function normalizeHatImages(product: PrintifyProduct): PrintifyProduct {
   if (!HAT_TITLE_PATTERN.test(product.title)) {
     const lead = [...placeitImagesFor(product), ...studioImagesFor(product)];
-    return lead.length ? { ...product, images: [...lead, ...product.images] } : product;
+    const lifestyle = lifestyleImagesFor(product);
+    return lead.length || lifestyle.length
+      ? { ...product, images: [...lead, ...product.images, ...lifestyle] }
+      : product;
   }
   const rank = (image: PrintifyImage) => {
     const idx = CAMERA_PRIORITY.indexOf(cameraLabel(image));
