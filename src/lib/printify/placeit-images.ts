@@ -19,6 +19,18 @@
 export const PLACEIT_BLOB_BASE = "https://8ldzqw5nhl4tvlis.public.blob.vercel-storage.com/placeit";
 
 export const PLACEIT_MAIN_IMAGES: Record<string, string> = {
+  // "Daughter of a Freakin' Awesome Dad" women's line — Placeit model mains
+  // produced 2026-12-14 on Matt's order (one different woman model per
+  // product, garment colour + ink scheme matched to a real colourway).
+  "6b200ac945cf1bee1402d4ea": "6b200ac945cf1bee1402d4ea-main.webp",
+  "6b200acb45cf1bee1402d4ee": "6b200acb45cf1bee1402d4ee-main.webp",
+  "6b200acd9c31bec6f504350a": "6b200acd9c31bec6f504350a-main.webp",
+  "6b200ad07a14ae396a019630": "6b200ad07a14ae396a019630-main.webp",
+  "6b200ad37bb9d3cf990086a2": "6b200ad37bb9d3cf990086a2-main.webp",
+  "6b200ad53a8917d34f048d44": "6b200ad53a8917d34f048d44-main.webp",
+  "6b200ad7b0e5610f62092397": "6b200ad7b0e5610f62092397-main.webp",
+  "6b200ad994e22dd21806196d": "6b200ad994e22dd21806196d-main.webp",
+  "6b200adb7bb9d3cf990086af": "6b200adb7bb9d3cf990086af-main.webp",
   // "To My Dear Son-in-Law" LONG SLEEVE — mature bearded model front (Placeit
   // MJM template m13941, flat-fielded to pure white, fit-cropped). No second
   // front-facing template of this model exists, so no flip pair; model front
