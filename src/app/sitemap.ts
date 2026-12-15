@@ -17,6 +17,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...collections.map(({ collection }) => ({ url: `${SITE_URL}/collections/${collection.slug}`, changeFrequency: "weekly" as const, priority: 0.85 })),
     ...populatedCategories.map((category) => ({ url: `${SITE_URL}/categories/${category.slug}`, changeFrequency: "weekly" as const, priority: 0.8 })),
     ...products.map((product) => ({ url: `${SITE_URL}/products/${product.id}`, changeFrequency: "weekly" as const, priority: 0.7, images: productImages(product).slice(0, 4).map((image) => image.src), ...(product.updated_at && !Number.isNaN(Date.parse(product.updated_at)) ? { lastModified: new Date(product.updated_at) } : {}) })),
-    ...["/about", "/faq", "/shipping", "/privacy", "/terms"].map((path) => ({ url: `${SITE_URL}${path}`, changeFrequency: "monthly" as const, priority: 0.4 })),
+    ...["/about", "/faq", "/shipping", "/privacy", "/terms", "/journal/how-a-small-canadian-merch-brand-gets-discovered-online"].map((path) => ({ url: `${SITE_URL}${path}`, changeFrequency: "monthly" as const, priority: 0.4 })),
   ];
 }
